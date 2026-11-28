@@ -154,8 +154,8 @@ OZ = PILOT / "data/zenodo-7544194/omezarr"
 BMF = PILOT / "data/zenodo-7544194/extracted/unseen-data/meshes"
 TIF = PILOT / "runs/measure-tile1"
 if (OZ / "Tile_1_t45_image.ome.zarr").exists():
-    out = PILOT / "runs/measure-tile1-omezarr"
-    out.mkdir(exist_ok=True)
+    # A temporary folder, never runs/: the recorded outputs in runs/measure-tile1-omezarr are not rewritten by tests.
+    out = Path(tempfile.mkdtemp(prefix="organoid-phase2-tile1-"))
     for kind in ("dna", "membrane"):
         meta = measure_omezarr(OZ / "Tile_1_t45_image.ome.zarr", OZ / f"Tile_1_t45_{kind}_labels.ome.zarr",
                                out / f"Tile_1_t45_{kind}.csv", meshes=BMF / f"Tile_1_t45_{kind}.bmf")

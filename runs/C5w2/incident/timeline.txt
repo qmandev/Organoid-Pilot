@@ -17,3 +17,7 @@ fsck (user photos IMG_0338, IMG_0339): /dev/sda1 FILE SYSTEM WAS MODIFIED; 64414
 11:04 EST  self-test: 50% remaining (user). The 10:33 reading was 70% remaining, not 70% done
 11:46 EST  self-test: 30% remaining (user)
 12:03 EST  self-test: 20% remaining (user)
+12:28 EST  self-test: 10% remaining (user)
+12:47 EST  self-test finished: passed, but reallocated sectors 64 -> 192 and command timeouts 0 -> 65537 raw. By the rule set before the test (count rises = failing), the drive is treated as failing: no heavy work on DLBOXT430; C5 v2 waits for a new drive or another host
+13:09-13:10 EST  owner asked to rerun the VM on this drive to see whether the failure reproduces. Watchdog (disk ioerr_cnt, root ro, 1800 s cap; log in /dev/shm): VM started 13:09:46, ioerr 0x1044 -> 0x1049 (+5) at 13:10:46 (55 s), VM stopped by the watchdog. Root stayed rw; box stayed reachable. Reproduced: disk errors under the VM's first minute of I/O. watchdog-2026-11-28T1309.log
+13:20:44-13:21:17 EST  guarded disk test (owner's request; a test, not a measurement): a copy of calib_v4.py writing to runs/disktest-2026-11-28/ on DLBOXT430. Started at ioerr 0x104e (it had risen 0x1049 -> 0x104e during light SSH reads beforehand). Completed in 33 s, rc 0, no new disk errors; output identical to the recorded runs/calib-v4/calib-v4.json (all five tiles pass, same r).

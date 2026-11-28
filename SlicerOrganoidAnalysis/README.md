@@ -11,6 +11,10 @@ licence and maintainer are decided (§12.4, §13.5). No data, weights or results
 - **Definitions:** `organoid-defs/draft-1`, OrganoidProject.md §14, **not agreed with the researcher**.
   When they are frozen, `DEFINITIONS_VERSION` changes and the code follows.
 - **Core tests (no Slicer):** `envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_core.py`
+- **Lineage (`OrganoidMeasureLib/lineage.py`):** reads OrganoidTracker's native `.aut` (v2) into positions in µm,
+  links, divisions and missed detections (interpolated, partner or unlinked start). Spacing and frame times come
+  from the caller, never from the file; unmodelled content and per-frame offsets are refused. Tests:
+  `envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_lineage.py`
 - **Command line (no Slicer):**
   `python -m OrganoidMeasureLib IMAGE.tif LABELS.tif --decoding packed-rgb --out out.csv`
   (run with `OrganoidMeasure/` on `sys.path`).

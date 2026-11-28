@@ -4,3 +4,8 @@ Overall: PASSED. Error log: No Errors Logged.
 197 Current_Pending_Sector 0; 198 Offline_Uncorrectable 0; 187 Reported_Uncorrect 0
 188 Command_Timeout 0; 199 UDMA_CRC_Error_Count 0; 184 End-to-End_Error 0
 194 Temperature now 34 C, worst recorded 57 C; 9 Power_On_Hours 13024; 193 Load_Cycle_Count 77586
+
+After the extended self-test (user photo IMG_0346, GNOME Disks, ~12:40 EST):
+Self-test result: "Last self-test completed successfully". Overall: "Disk is OK, 192 bad sectors".
+5 Reallocated_Sector_Ct 192 (was 64 at ~09:10 EST: +128 during the test; norm 099, thresh 036)
+188 Command_Timeout raw 65537 (was 0); 187 Reported_Uncorrect 0; 184 End-to-End 0; temperature 33 C
