@@ -1,0 +1,216 @@
+{
+ "dna": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "meshes": 13,
+  "inside_min": 1.0,
+  "near_min": 1.0,
+  "wrong_z_near_below_0.90": "13 of 13",
+  "wrong_z_near_max": 0.0,
+  "measure_refused_after_change": true,
+  "vtk_vs_meshpy_max_rel": 7.628960826500482e-08,
+  "table_max_rel": 0.0,
+  "overlay": [
+   {
+    "model": "Tile_1_t45_dna.bmf track 0 (red) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 254.07683654382058,
+    "vtk_area_um2": 201.78867371798123
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 1 (blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 353.0946797672178,
+    "vtk_area_um2": 254.31972982096363
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 2 (green) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 247.7379304998846,
+    "vtk_area_um2": 197.02898363026958
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 3 (artichoke) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 219.32028392182465,
+    "vtk_area_um2": 192.26229799154117
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 4 (auburn) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 228.10040172759398,
+    "vtk_area_um2": 193.76055729646535
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 5 (pink) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 233.61884966343695,
+    "vtk_area_um2": 208.75799894717713
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 6 (barn red) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 234.3060461841703,
+    "vtk_area_um2": 202.42761659026527
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 7 (blue green) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 261.0265393429508,
+    "vtk_area_um2": 210.45465359967446
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 8 (bronze) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 204.0289850109649,
+    "vtk_area_um2": 177.24917017685985
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 9 (cafe noir) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 278.01399208413255,
+    "vtk_area_um2": 219.46837134435543
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 10 (catalina blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 303.48258339877907,
+    "vtk_area_um2": 227.8421785534701
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 11 (copper) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 475.58170813401676,
+    "vtk_area_um2": 308.98823695042677
+   },
+   {
+    "model": "Tile_1_t45_dna.bmf track 12 (cyan cobalt blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 225.99871390383305,
+    "vtk_area_um2": 184.92926433716184
+   }
+  ]
+ },
+ "membrane": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "P4": true,
+  "meshes": 13,
+  "inside_min": 1.0,
+  "near_min": 1.0,
+  "wrong_z_near_below_0.90": "13 of 13",
+  "wrong_z_near_max": 0.0,
+  "measure_refused_after_change": true,
+  "vtk_vs_meshpy_max_rel": 2.9774997891138614e-08,
+  "table_max_rel": 0.0,
+  "overlay": [
+   {
+    "model": "Tile_1_t45_membrane.bmf track 0 (red) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 573.4032019669804,
+    "vtk_area_um2": 389.09739624527094
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 1 (blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 872.6242788896536,
+    "vtk_area_um2": 550.0929307164577
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 2 (green) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 634.4127049606288,
+    "vtk_area_um2": 407.8299891392695
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 3 (artichoke) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 464.18361372070194,
+    "vtk_area_um2": 346.77369434058573
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 4 (auburn) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 471.38721513514935,
+    "vtk_area_um2": 338.7636266959493
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 5 (pink) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 617.964197072231,
+    "vtk_area_um2": 419.1663962390585
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 6 (barn red) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 591.6893665359353,
+    "vtk_area_um2": 381.63739306705475
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 7 (blue green) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 927.9578307137624,
+    "vtk_area_um2": 572.3619538227562
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 8 (bronze) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 481.0584117869739,
+    "vtk_area_um2": 347.01886212479144
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 9 (cafe noir) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 726.8710874189808,
+    "vtk_area_um2": 501.6804938016968
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 10 (catalina blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 679.3846616040088,
+    "vtk_area_um2": 412.8936917933393
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 11 (copper) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 1056.4589311005798,
+    "vtk_area_um2": 595.7477746010603
+   },
+   {
+    "model": "Tile_1_t45_membrane.bmf track 12 (cyan cobalt blue) t0",
+    "inside": 1.0,
+    "near": 1.0,
+    "vtk_volume_um3": 516.8869371094112,
+    "vtk_area_um2": 373.44408581041347
+   }
+  ]
+ }
+}

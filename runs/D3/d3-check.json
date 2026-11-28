@@ -1,0 +1,196 @@
+{
+ "export": {
+  "dm3d": "1.7.0 (381cb8a)",
+  "image": {
+   "file": "F8a_imagej.tif",
+   "width": 20,
+   "height": 14,
+   "slices": 10,
+   "pixelWidth": 0.25,
+   "pixelHeight": 0.5,
+   "pixelDepth": 2.0,
+   "unit": "micron",
+   "xOrigin": 0.0,
+   "yOrigin": 0.0,
+   "zOrigin": 0.0
+  },
+  "cases": {
+   "inside": {
+    "box_lo_um": [
+     0.375,
+     0.75,
+     3.0
+    ],
+    "box_hi_um": [
+     4.375,
+     5.75,
+     15.0
+    ],
+    "SCALE": 20.0,
+    "offsets": [
+     0.125,
+     0.175,
+     0.5
+    ],
+    "pixel_dimensions": [
+     0.25,
+     0.5,
+     2.0
+    ],
+    "frame": 0
+   },
+   "past_edge": {
+    "box_lo_um": [
+     -0.625,
+     0.75,
+     3.0
+    ],
+    "box_hi_um": [
+     3.375,
+     5.75,
+     15.0
+    ],
+    "SCALE": 20.0,
+    "offsets": [
+     0.125,
+     0.175,
+     0.5
+    ],
+    "pixel_dimensions": [
+     0.25,
+     0.5,
+     2.0
+    ],
+    "frame": 0
+   }
+  }
+ },
+ "cases": {
+  "inside": {
+   "bmf_physical": {
+    "min": [
+     0.375,
+     0.75,
+     3.0
+    ],
+    "max": [
+     4.375,
+     5.75,
+     15.0
+    ],
+    "edges": [
+     4.0,
+     5.0,
+     12.0
+    ]
+   },
+   "stl_as_written": {
+    "min": [
+     0.375,
+     0.75,
+     3.0
+    ],
+    "max": [
+     4.375,
+     5.75,
+     15.0
+    ],
+    "edges": [
+     4.0,
+     5.0,
+     12.0
+    ]
+   },
+   "ply_as_written": {
+    "min": [
+     -0.10625,
+     -0.1375,
+     -0.35
+    ],
+    "max": [
+     0.09375,
+     0.1125,
+     0.25
+    ],
+    "edges": [
+     0.2,
+     0.25,
+     0.6
+    ]
+   },
+   "ply_scale_needed": 20.0,
+   "ply_matches_normalised": true,
+   "stl_shift_um": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bmf_maps_back": true,
+   "stl_maps_back_without_shift_knowledge": true,
+   "edges_4_5_12_in_bmf_and_stl": true
+  },
+  "past_edge": {
+   "bmf_physical": {
+    "min": [
+     -0.625,
+     0.75,
+     3.0
+    ],
+    "max": [
+     3.375,
+     5.75,
+     15.0
+    ],
+    "edges": [
+     4.0,
+     5.0,
+     12.0
+    ]
+   },
+   "stl_as_written": {
+    "min": [
+     0.0,
+     0.75,
+     3.0
+    ],
+    "max": [
+     4.0,
+     5.75,
+     15.0
+    ],
+    "edges": [
+     4.0,
+     5.0,
+     12.0
+    ]
+   },
+   "ply_as_written": {
+    "min": [
+     -0.15625,
+     -0.1375,
+     -0.35
+    ],
+    "max": [
+     0.04375,
+     0.1125,
+     0.25
+    ],
+    "edges": [
+     0.2,
+     0.25,
+     0.6
+    ]
+   },
+   "ply_scale_needed": 20.0,
+   "ply_matches_normalised": true,
+   "stl_shift_um": [
+    0.625,
+    0.0,
+    0.0
+   ],
+   "bmf_maps_back": true,
+   "stl_maps_back_without_shift_knowledge": false,
+   "edges_4_5_12_in_bmf_and_stl": true
+  }
+ }
+}

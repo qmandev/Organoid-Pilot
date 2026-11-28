@@ -1,0 +1,6 @@
+check_id,tool,tool_version_or_commit,host_os_arch_ram,application_build,fixture_files_used,fixture_sha256_matches_manifest(yes/no),what_was_done,observed_result,grade(correct/wrong/refused/not run),reason_if_not_run,warnings_or_errors,elapsed_time,peak_memory,operator,date
+S4,SlicerOMEZarr in Slicer,,,,F4 (converted to OME-Zarr with labels),,,,,,,,,,
+D3,DM3D 1.7.0 in Fiji,,,,F8a + cuboid mesh,,,,,,,,,,
+C5,3DCellScope application,,,,F3; F1; F2; long-z ellipsoid,,,,,,,,,,
+T5,Tapenade full preprocessing,,,,F6,,,,,,,,,,
+O4,OrganoidTracker (researcher-reviewed),,,,a known acquisition (lab data),,,,,,,,,,

@@ -1,0 +1,117 @@
+{
+  "tool": "OrganoidTracker",
+  "commit": "07a379a1c485f717548a906d2141b97e03fde3c1",
+  "stubs": [],
+  "deviations": [
+    "keras and torch (declared dependencies) not installed; the I/O code under test doesn't import them"
+  ],
+  "O2_native_aut": {
+    "positions_equal": true,
+    "invented_positions": [],
+    "missing_positions": [],
+    "edges_equal": true,
+    "edge_count": 8,
+    "truth_edge_count": 8,
+    "division_children": [
+      [
+        23.0,
+        4.0,
+        3.0,
+        3
+      ],
+      [
+        23.0,
+        7.0,
+        3.0,
+        3
+      ]
+    ],
+    "times_min": [
+      0.0,
+      2.0,
+      7.0,
+      8.0,
+      15.0,
+      16.0,
+      30.0
+    ],
+    "offset_x_px": 10.0,
+    "link_metadata": 0.75,
+    "losses": [],
+    "outcome": "correct"
+  },
+  "O3_trackmate": {
+    "positions_equal": true,
+    "invented_positions": [],
+    "missing_positions": [],
+    "edges_equal": true,
+    "edge_count": 8,
+    "truth_edge_count": 8,
+    "division_children": [
+      [
+        23.0,
+        4.0,
+        3.0,
+        3
+      ],
+      [
+        23.0,
+        7.0,
+        3.0,
+        3
+      ]
+    ],
+    "times_min": [
+      0.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0,
+      10.0,
+      12.0
+    ],
+    "offset_x_px": 0.0,
+    "link_metadata": null,
+    "losses": [
+      "timestamps",
+      "image offset",
+      "link metadata"
+    ],
+    "outcome": "wrong"
+  },
+  "gap_link_refused_at_creation": [
+    {
+      "edge": [
+        [
+          24,
+          8,
+          3,
+          4
+        ],
+        [
+          26,
+          9,
+          3,
+          6
+        ]
+      ],
+      "error": "Link skipped a time point: (24.00, 8.00, 3.00) at time point 4 cannot be linked to (26.00, 9.00, 3.00) at time point 6"
+    }
+  ],
+  "note": "graded on F5 without the refused gap edge; the gap itself is graded 'refused'",
+  "truth": {
+    "times_min": [
+      0.0,
+      2.0,
+      7.0,
+      8.0,
+      15.0,
+      16.0,
+      30.0
+    ],
+    "offset_x_px": 10,
+    "link_metadata": 0.75,
+    "edge_count": 8,
+    "positions": 10
+  }
+}

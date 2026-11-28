@@ -1,0 +1,111 @@
+{
+  "tool": "DM3D (convention) + binarymeshformat",
+  "dm3d_commit": "381cb8a896c7f222d5aa899beeb0ac0648b2e08e",
+  "formula_source": "src/main/java/deformablemesh/MeshImageStack.java lines 180-197 and 287-290",
+  "binarymeshformat": "1.0",
+  "stubs": [],
+  "deviations": [
+    "the Java application is not run; the formula is re-implemented from the pinned source"
+  ],
+  "D1": {
+    "truth_vertices_um": [
+      [
+        0.5,
+        0.5,
+        1.0
+      ],
+      [
+        3.5,
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        4.5,
+        1.0
+      ],
+      [
+        3.5,
+        4.5,
+        1.0
+      ],
+      [
+        0.5,
+        0.5,
+        11.0
+      ],
+      [
+        3.5,
+        0.5,
+        11.0
+      ],
+      [
+        0.5,
+        4.5,
+        11.0
+      ],
+      [
+        5.5,
+        4.5,
+        11.0
+      ]
+    ],
+    "recovered_vertices_um": [
+      [
+        0.4999999999999999,
+        0.4999999999999999,
+        0.9999999999999998
+      ],
+      [
+        3.5,
+        0.4999999999999999,
+        0.9999999999999998
+      ],
+      [
+        0.4999999999999999,
+        4.5,
+        0.9999999999999998
+      ],
+      [
+        3.5,
+        4.5,
+        0.9999999999999998
+      ],
+      [
+        0.4999999999999999,
+        0.4999999999999999,
+        11.0
+      ],
+      [
+        3.5,
+        0.4999999999999999,
+        11.0
+      ],
+      [
+        0.4999999999999999,
+        4.5,
+        11.0
+      ],
+      [
+        5.499999999999999,
+        4.5,
+        11.0
+      ]
+    ],
+    "max_rel_error": 8.074349270001139e-17,
+    "tolerance": 1e-06,
+    "triangles_equal": true,
+    "bmf_bytes": 368,
+    "bmf_holds_calibration": false,
+    "note": "the .bmf holds only positions, connections and triangles: the image's pixel size and size must come from elsewhere",
+    "outcome": "correct"
+  },
+  "D2": {
+    "a_pixel_size_doubled_max_abs_error_um": 8.881784197001252e-16,
+    "b_pixel_size_kept_ratio_truth_over_recovered": [
+      2.0
+    ],
+    "outcome": "correct",
+    "meaning": "(a) identical; (b) every coordinate off by exactly 2: the gate in OrganoidProject.md 11.4 is needed"
+  }
+}

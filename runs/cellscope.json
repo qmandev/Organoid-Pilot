@@ -1,0 +1,112 @@
+{
+  "tool": "3DCellScope",
+  "commit": "50ec709fe51ce21f30781d790eceae4da9aa7f01",
+  "stubs": [],
+  "deviations": [
+    "Python 3.9.6 (project names 3.9.13)"
+  ],
+  "C1": {
+    "truth": [
+      1,
+      7,
+      40000
+    ],
+    "error": "UnboundLocalError(\"local variable 'bbX_mu' referenced before assignment\")",
+    "outcome": "crashed: an exception that does not name the problem (no v1 category)"
+  },
+  "C1_supplementary": {
+    "note": "not in organoid-local/v1; run after C1 crashed, spacing 1,1,1 supplied",
+    "truth": [
+      1,
+      7,
+      40000
+    ],
+    "reported_ids": [
+      1
+    ],
+    "outcome": "wrong"
+  },
+  "C2": {
+    "truth": {
+      "principal_diameters_um": [
+        24.0,
+        12.0,
+        6.0
+      ],
+      "elongation": 2.0
+    },
+    "reported": {
+      "diameters_um_sorted": [
+        23.895048089087148,
+        11.944147749049064,
+        6.176465257491886
+      ],
+      "elongation": 2.0005653472420883,
+      "as_labelled": {
+        "equivalent_ellipsoid_diameter_X_um": 23.895048089087148,
+        "equivalent_ellipsoid_diameter_Y_um": 11.944147749049064,
+        "equivalent_ellipsoid_diameter_Z_um": 6.176465257491886
+      }
+    },
+    "diameters": "correct",
+    "elongation": "correct",
+    "outcome": "correct"
+  },
+  "C3": {
+    "truth": {
+      "volume_um3": 240.0,
+      "elongation": 2.4
+    },
+    "reported": {
+      "volume_um3": 240.0,
+      "elongation": 1.6049166881048922
+    },
+    "volume": "correct",
+    "elongation": "wrong",
+    "outcome": "wrong"
+  },
+  "C4": {
+    "F8a_imagej.tif": {
+      "truth_zyx_um": [
+        2.0,
+        0.5,
+        0.25
+      ],
+      "reported_zyx": [
+        2.0,
+        0.5,
+        0.25
+      ],
+      "outcome": "correct",
+      "note": ""
+    },
+    "F8b_plain_cm.tif": {
+      "truth_zyx_um": [
+        null,
+        0.5,
+        0.25
+      ],
+      "reported_zyx": [
+        1.0,
+        5e-05,
+        2.5e-05
+      ],
+      "outcome": "wrong",
+      "note": "z reported as 1 although the file has no z spacing"
+    },
+    "F8c_ome.ome.tif": {
+      "truth_zyx_um": [
+        2.0,
+        0.5,
+        0.25
+      ],
+      "reported_zyx": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "outcome": "wrong",
+      "note": ""
+    }
+  }
+}

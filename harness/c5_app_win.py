@@ -1,0 +1,52 @@
+"""organoid-c5-windows/v1 driver: organoid-c5-revised/v1's driver with Windows paths, otherwise unchanged."""
+import json, os, shutil, sys, traceback
+from pathlib import Path
+H = Path(r"C:\c5")
+APP = H / "3DcellScope"
+OUT = H / "run"; shutil.rmtree(OUT, ignore_errors=True); (OUT / "inputs").mkdir(parents=True)
+for f, stem in (("F8a_imagej.tif", "F8a"), ("F8b_plain_cm.tif", "F8b"), ("F8c_ome.ome.tif", "F8c")):
+    for c in ("C1", "C2"):
+        shutil.copy(H / "fixtures" / f, OUT / "inputs" / f"{stem}_{c}.tif")
+os.chdir(APP); sys.path.insert(0, str(APP))
+from PySide6.QtWidgets import QFileDialog
+QFileDialog.getExistingDirectory = staticmethod(lambda *a, **k: str(OUT / "inputs"))     # the one answered dialog
+from PySide6.QtWidgets import QMessageBox
+DIALOGS = []
+def _no_modal(self, *a, **k):
+    DIALOGS.append({"title": self.windowTitle(), "text": self.text()}); return 0
+QMessageBox.exec = _no_modal
+QMessageBox.critical = staticmethod(lambda *a, **k: DIALOGS.append({"critical": [str(x) for x in a[1:3]]}) or 0)
+import OS_Manager as M
+res = {"protocol": "organoid-c5-windows/v1", "deviations": [], "images": {}, "python": sys.version}
+M.openFolder()
+names = [M.my_window.FileListWidget.item(i).text() for i in range(M.my_window.FileListWidget.count())]
+res["file_list"] = names
+model_dir = next(p.parent for p in (APP / "models/StarDist_3D_demo").rglob("config.json"))
+res["model_dir"] = str(model_dir)
+for i, name in enumerate(names):
+    r = {}
+    try:
+        M.my_window.FileListWidget.setCurrentRow(i)
+        M.imageSelected(M.my_window.FileListWidget.item(i))
+        r["voxel_size_app_dz_dy_dx"] = [M.my_window.getImageParameters()[k] for k in ("dz", "dy", "dx")]
+        cb = M.my_window.DefaultModelComboBox
+        if cb.findText("StarDist_3D_demo") < 0:
+            cb.addItem("StarDist_3D_demo", userData=str(model_dir))
+        cb.setCurrentIndex(cb.findText("StarDist_3D_demo"))
+        M.my_window.ChangeModelTextBrowser.setText(str(model_dir))
+        r["nuclei_params"] = M.my_window.getNucleiParam()
+        d = M.processFile()
+        r["result_folder"] = d.get("result_folder")
+        r["mask_paths"] = d.get("images_paths", {}).get("mask_nuclei")
+        df = d["dataframes"]["dt_nuclei"]
+        if df is not None:
+            df.to_csv(OUT / f"{Path(name).stem}-app-table.csv", index=False)
+            r["table_columns"] = list(df.columns)
+            r["objects"] = len(df)
+    except Exception:
+        r["exception"] = traceback.format_exc()
+    res["images"][name] = r
+res["dialogs"] = DIALOGS
+json.dump(res, open(OUT / "c5w-run.json", "w"), indent=1, default=str)
+print("C5w run done")
+os._exit(0)

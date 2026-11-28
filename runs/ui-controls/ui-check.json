@@ -1,0 +1,14 @@
+{
+ "tiff_load": "Loaded. Voxel size (z, y, x) [0.17380978097699554, 0.17380978535186747, 0.17380978535186747] \u00b5m, from Tile_1_t45.tif: ImageJ XResolution/YResolution, spacing, unit='microns'.",
+ "tiff_measure": "13 objects measured (0 touching the border). Table and sidecar: /home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna-mosaic-measures.csv. Definitions: organoid-defs/draft-1 (OrganoidProject.md \u00a714, not yet agreed with the researcher).",
+ "tiff_meshes": "13 meshes placed. Lowest share inside the image 100.0%; lowest within 1 \u00b5m of a label 100.0%. Overlay consistent with the labels. Record: /home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna-mosaic--Tile_1_t45_dna.bmf-overlay.json.",
+ "zarr_fields_visible": {
+  "decoding": false,
+  "time": true,
+  "budget": true
+ },
+ "zarr_budget_1MB": "Refused: Tile_1_t45_image.ome.zarr: no level fits the 1048576-byte budget (smallest needs 23267424 bytes)",
+ "zarr_load": "Loaded. Voxel size (z, y, x) [0.17380978097699554, 0.17380978535186747, 0.17380978535186747] \u00b5m, from Tile_1_t45_image.ome.zarr: NGFF 0.5 level 0 (scale0/Tile_1_t45_image.ome.zarr), units ['micrometer', 'micrometer', 'micrometer'].",
+ "zarr_measure": "13 objects measured (0 touching the border). Table and sidecar: /home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna_labels-measures.csv. Definitions: organoid-defs/draft-1 (OrganoidProject.md \u00a714, not yet agreed with the researcher).",
+ "zarr_meshes": "13 meshes placed. Lowest share inside the image 100.0%; lowest within 1 \u00b5m of a label 100.0%. Overlay consistent with the labels. Record: /home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna_labels--Tile_1_t45_dna.bmf-overlay.json."
+}

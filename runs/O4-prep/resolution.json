@@ -1,0 +1,87 @@
+{
+ "F8a_imagej.tif": {
+  "truth_x_y_z_t": [
+   0.25,
+   0.5,
+   2.0,
+   null
+  ],
+  "reported_x_y_z_t": [
+   0.25,
+   0.25,
+   2.0,
+   0
+  ],
+  "correct": false
+ },
+ "F8b_plain_cm.tif": {
+  "truth_x_y_z_t": [
+   0.25,
+   0.5,
+   null,
+   null
+  ],
+  "reported_x_y_z_t": "no resolution: UserError: No image resolution set\nNo image resolution was set. Please set a resolution first. This can be done in the Edit menu of the program.",
+  "correct": false
+ },
+ "F8c_ome.ome.tif": {
+  "truth_x_y_z_t": [
+   0.25,
+   0.5,
+   2.0,
+   null
+  ],
+  "reported_x_y_z_t": "no resolution: UserError: No image resolution set\nNo image resolution was set. Please set a resolution first. This can be done in the Edit menu of the program.",
+  "correct": false
+ },
+ "binned-like.tif": {
+  "truth_x_y_z_t": [
+   0.3476,
+   0.3476,
+   0.3476,
+   null
+  ],
+  "reported_x_y_z_t": "no resolution: UserError: No image resolution set\nNo image resolution was set. Please set a resolution first. This can be done in the Edit menu of the program.",
+  "correct": false
+ },
+ "dpi-inch.tif": {
+  "truth_x_y_z_t": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "reported_x_y_z_t": "no resolution: UserError: No image resolution set\nNo image resolution was set. Please set a resolution first. This can be done in the Edit menu of the program.",
+  "correct": false
+ },
+ "xy-differ.tif": {
+  "truth_x_y_z_t": [
+   0.25,
+   0.5,
+   2.0,
+   2.0
+  ],
+  "reported_x_y_z_t": [
+   0.25,
+   0.25,
+   2.0,
+   2.0
+  ],
+  "correct": false
+ },
+ "finterval-min.tif": {
+  "truth_x_y_z_t": [
+   0.25,
+   0.25,
+   2.0,
+   2.0
+  ],
+  "reported_x_y_z_t": [
+   0.25,
+   0.25,
+   2.0,
+   0.03333333333333333
+  ],
+  "correct": false
+ }
+}

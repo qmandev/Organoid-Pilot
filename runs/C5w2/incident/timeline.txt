@@ -1,0 +1,19 @@
+C5 v2 harness incident, DLBOXT430 (all times EST, box clock)
+06:28-06:31  staging over SSH; box idle (load 0.15, 13 GB available)
+06:31:56     last entry the previous boot's journal kept (the VM start session's disconnect)
+~06:32       VM started (./start.sh), serve.py started
+06:44        last write to winvm/disk.qcow2 (mtime)
+~06:40-07:00 Mac: SSH refused at key exchange; ping 250-860 ms (router 4 ms); VNC showed a blue screen
+~08:14       console (photo IMG_0337): kernel I/O errors on loop6/loop15 (squashfs), journald cannot write /var/log
+             user rebooted; initramfs: "root filesystem on /dev/sda requires a manual fsck"; fsck run by the user
+09:01        box up; / is /dev/sda1 ext4 rw; 97 GB of 902 GB used; no scan data found (only a TotalSegmentator atlas)
+fsck (user photos IMG_0338, IMG_0339): /dev/sda1 FILE SYSTEM WAS MODIFIED; 644141/60022784 files, 29642187/240073344 blocks.
+  Five directories "corrupted at block #0", salvaged (missing . and ..): inodes 19268539, 19268541, 19268605, 19268709, 19268710.
+  Block bitmap differences (blocks marked used, not owned) around 18750xxx-18751xxx; free inode counts wrong in groups 2016, 5376, 5616.
+  The five directories are old Gradle caches of another login account (/home/qiang01/.gradle/caches/...), not files written this morning.
+09:2x  qemu-img check winvm/disk.qcow2: No errors were found (26.43% allocated).
+09:28 EST  SMART extended self-test started by the user (GNOME Disks, /dev/sda); box to stay idle until it finishes
+10:33 EST  self-test 70% (user, GNOME Disks)
+11:04 EST  self-test: 50% remaining (user). The 10:33 reading was 70% remaining, not 70% done
+11:46 EST  self-test: 30% remaining (user)
+12:03 EST  self-test: 20% remaining (user)

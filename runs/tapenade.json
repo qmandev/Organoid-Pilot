@@ -1,0 +1,110 @@
+{
+  "tool": "Tapenade",
+  "commit": "d5c0b3da124857f0de2dc985fb153455da2814f3",
+  "version": "1.0.2",
+  "stubs": [
+    "tapenade.segmentation._segment.segment_stardist replaced by a stub (no model, no weights)"
+  ],
+  "deviations": [
+    "installed with --no-deps; napari plugins and 3d-registration not installed"
+  ],
+  "T1": {
+    "truth": [
+      1,
+      7,
+      40000
+    ],
+    "returned_ids": [
+      -25536,
+      1,
+      7
+    ],
+    "returned_dtype": "int16",
+    "outcome": "wrong"
+  },
+  "T2": {
+    "truth": "refusal, or a finite input to the predictor",
+    "refused": null,
+    "predictor_input": {
+      "finite": false,
+      "nan": 8192,
+      "inf": 0
+    },
+    "warnings": [
+      "invalid value encountered in divide"
+    ],
+    "outcome": "wrong"
+  },
+  "T3": {
+    "truth": "the crop origin is returned or carried",
+    "returned_type": "ndarray",
+    "returned_shape": [
+      4,
+      8,
+      10
+    ],
+    "origin_returned": false,
+    "outcome": "origin not provided (the function claims no physical output)"
+  },
+  "T4": {
+    "truth_physical_zyx_um": [
+      [
+        12.0,
+        -2.5,
+        8.0
+      ],
+      [
+        12.0,
+        -2.5,
+        10.25
+      ],
+      [
+        18.0,
+        1.0,
+        8.0
+      ]
+    ],
+    "found_physical_zyx_um": [
+      [
+        12.30952381864578,
+        -2.5,
+        7.75
+      ],
+      [
+        12.30952381864578,
+        -2.5,
+        10.25
+      ],
+      [
+        19.19047618135422,
+        1.0,
+        7.75
+      ]
+    ],
+    "components": 3,
+    "output_shape": [
+      24,
+      12,
+      8
+    ],
+    "abs_error_um": [
+      [
+        0.30952381864577916,
+        0.0,
+        0.25
+      ],
+      [
+        0.30952381864577916,
+        0.0,
+        0.0
+      ],
+      [
+        1.1904761813542208,
+        0.0,
+        0.25
+      ]
+    ],
+    "tolerance_um": 0.25,
+    "outcome": "wrong"
+  }
+}

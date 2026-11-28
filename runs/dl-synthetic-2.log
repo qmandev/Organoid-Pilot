@@ -1,0 +1,86 @@
+	Command being timed: "slicer/Slicer-5.12.4-linux-amd64/Slicer --no-splash --no-main-window --python-script /home/hduser/organoid-pilot/dl_run.py"
+	User time (seconds): 13.60
+	System time (seconds): 0.51
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 599068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 80252
+	Voluntary context switches: 2507
+	Involuntary context switches: 192
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+ied: numpy>=1.24 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (2.4.6)
+Requirement already satisfied: scipy>=1.11.4 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (1.17.1)
+Requirement already satisfied: networkx>=3.0 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (3.7)
+Requirement already satisfied: pillow>=10.1 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (12.2.0)
+Requirement already satisfied: imageio!=2.35.0,>=2.33 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (2.38.2)
+Requirement already satisfied: packaging>=21 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (26.2)
+Requirement already satisfied: lazy-loader>=0.4 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from scikit-image==0.26.0) (0.6)
+Requirement already satisfied: donfig>=0.8 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from zarr==3.1.6) (0.8.1.post1)
+Requirement already satisfied: google-crc32c>=1.5 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from zarr==3.1.6) (1.9.0)
+Requirement already satisfied: numcodecs>=0.14 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from zarr==3.1.6) (0.17.1)
+Requirement already satisfied: typing-extensions>=4.12 in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from zarr==3.1.6) (4.15.0)
+Requirement already satisfied: pyyaml in ./slicer/Slicer-5.12.4-linux-amd64/lib/Python/lib/python3.12/site-packages (from donfig>=0.8->zarr==3.1.6) (6.0.4)
+ENV 5.12.4 34645 3.12.10 x86_64 numpy 2.4.6 scipy 1.17.1 skimage 0.26.0 tifffile 2026.3.3 zarr 3.1.6
+"Table" Reader has successfully read the file "/tmp/tmp_qwmok1q/lab-measures.csv" "[0.00s]"
+SELFTEST Organoid Measure: cuboid test passed
+SELFTEST PASS
+PASS  CAL1 ImageJ TIFF                                                 (2.0, 0.5, 0.25) vs (2.0, 0.5, 0.25)
+PASS  CAL2 OME-TIFF (3DCellScope read (1, 1, 1))                       (2.0, 0.5, 0.25) vs (2.0, 0.5, 0.25)
+PASS  CAL3 plain TIFF in cm, no z: refused                             F8b_plain_cm.tif: x and y are calibrated (TIFF ResolutionUnit) but z spacing is not recorded; it is never defaulted
+PASS  CAL4 unknown unit refused (SlicerOMEZarr gave 1.0)               unknown length unit 'furlong'
+PASS  CAL5 nm and cm convert                                           nm, cm
+PASS  F1 voxels exact                                                  960 vs 960
+PASS  F1 voxel volume exact                                            240.0 vs 240.0
+PASS  F1 elongation within 10 % (3DCellScope gave 1.60)                2.3784 vs 2.4
+PASS  F1 flatness within 10 % (truth 5/4)                              1.2462 vs 1.25
+PASS  F1 marching-cubes area recorded                                  244.66 µm² vs box 256 µm² (not graded)
+PASS  F1 one piece                                                     pieces 1, touches_border False (recorded)
+PASS  F2 principal diameters within 10 %                               [23.88, 11.94, 6.17] vs [24.0, 12.0, 6.0]
+PASS  F2 elongation within 10 %                                        2.001 vs 2.0
+PASS  F2 volume within 3 % of the continuous ellipsoid (H1)            923.0 vs 904.8
+PASS  ELZ long-z ellipsoid diameters 24, 12, 6 within 10 %             [23.97, 11.98, 5.99]
+FAIL  SPH marching-cubes area within 3 % of 4πr²                       1934.5 vs 1809.6
+PASS  SPH sphericity near 1 (recorded)                                 0.9280
+PASS  SPH not touching the border                                      False
+PASS  F3 IDs exact                                                     [1, 7, 40000] vs [1, 7, 40000]
+PASS  F3 voxels each exact                                             [64, 64, 64]
+PASS  F3 narrowed to int16 refused                                     negative label values: the map was probably narrowed to a signed type
+PASS  RGB packed decoding                                              [13, 40000]
+PASS  PCS one ID, two pieces                                           rows 1, pieces 2
+PASS  E2E ImageJ image + labels → table and sidecar                    objects 1, refusal None
+PASS  E2E image without z spacing: refused, sidecar says why, no rows  noz.tif: x and y are calibrated (TIFF ResolutionUnit) but z spacing is not recorded; it is never defaulted
+PASS  E2E labels off the image's grid: refused                         label map shape (3, 3, 3) differs from the image's (10, 14, 20)
+
+25 of 26 pass
+SUITE test_core.py exit 1
+PASS  Z1 time axis without a chosen time point: refused                      f4.ome.zarr has a time axis; a time point must be chosen (a first-frame read does not qualify a series)
+PASS  Z2 spacing and origin from the store                                   {'spacing_zyx_um': [2.0, 0.5, 0.25], 'origin_zyx_um': [10.0, -3.5, 7.25], 'source': "f4.ome.zarr: NGFF 0.5 level 0 (s0), units ['micrometer', 'micrometer', 'micrometer']", 'notes': []}
+PASS  Z3 labels at t index 2 are {2, 3} at 20 min (S4's truth)               [2, 3] at {'index': 2, 'value': 20.0, 'unit': 'minute'}
+PASS  Z4 no level fits 100 bytes: refused (S2 gave a level)                  f4.ome.zarr: no level fits the 100-byte budget (smallest needs 2048 bytes)
+PASS  Z5 budget just under level 0: level 1 chosen, spacing doubled in y, x  level 1
+PASS  Z6 unknown unit: refused (S3 gave 1.0)                                 unknown length unit 'furlong'
+PASS  Z7 missing unit: refused                                               space axis 'y' has no unit; it is never defaulted
+PASS  Z8 nanometre store converted to µm                                     (2.0, 0.5, 0.25)
+PASS  Z9 labels one voxel off in z: refused                                  z origin differs: image 10.0 µm, labels 12.0 µm
+PASS  Z10 Gaussian-downsampled label level: refused                          label level 1 was downsampled with 'itkwasm_gaussian', which blends IDs; use level 0
+PASS  Z11 OME-Zarr pipeline: 2 objects, sidecar with level                   objects 2, refusal None
+PASS  M1 closed box mesh: volume 240, area 256 within 1e-6 (§14.3)           240.0, 256.0
+PASS  M2 closed detected; a missing triangle is not closed                   
+PASS  M3 DM3D frame: F9's physical vertices recovered                        max error 8.88e-16 µm
+PASS  R real stores                                                          not present on this machine: skipped
+
+15 of 15 pass
+SUITE test_phase2.py exit 0

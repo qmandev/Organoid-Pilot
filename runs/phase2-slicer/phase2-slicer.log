@@ -1,0 +1,24 @@
+	Command being timed: "slicer/Slicer-5.12.4-linux-amd64/Slicer --no-splash --no-main-window --python-script /home/hduser/organoid-pilot/dl_phase2_slicer.py"
+	User time (seconds): 31.57
+	System time (seconds): 1.85
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:33.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1953080
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 386010
+	Voluntary context switches: 2514
+	Involuntary context switches: 557
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 608
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+e {'P1': True, 'P2': True, 'P3': True, 'P4': True, 'meshes': 13, 'inside_min': 1.0, 'near_min': 1.0, 'wrong_z_near_below_0.90': '13 of 13', 'wrong_z_near_max': 0.0, 'measure_refused_after_change': True, 'vtk_vs_meshpy_max_rel': 2.9774997891138614e-08, 'table_max_rel': 0.0}

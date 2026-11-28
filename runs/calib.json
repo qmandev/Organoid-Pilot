@@ -1,0 +1,363 @@
+{
+  "protocol": "organoid-calib/v2",
+  "tiles": [
+    1,
+    3,
+    4,
+    5,
+    6
+  ],
+  "excluded": "Tile 2 (\u00a711.6, the user's instruction)",
+  "K1": {
+    "binned_voxel_zyx_um": [
+      0.3476195619539911,
+      0.34761957070373495,
+      0.34761957070373495
+    ],
+    "binned_shape_zyx": [
+      160,
+      141,
+      135
+    ],
+    "full_voxel_zyx_um": [
+      0.17380978097699554,
+      0.17380978535186747,
+      0.17380978535186747
+    ],
+    "full_shape_zyx": [
+      318,
+      281,
+      269
+    ],
+    "ratio_zyx": [
+      2.0,
+      2.0,
+      2.0
+    ],
+    "extent_binned_zyx_um": [
+      55.61912991263857,
+      49.014359469226626,
+      46.92864204500422
+    ],
+    "extent_full_zyx_um": [
+      55.27151035068458,
+      48.84054968387476,
+      46.75483225965235
+    ],
+    "extent_diff_um": [
+      0.3476195619539908,
+      0.17380978535186387,
+      0.17380978535186387
+    ],
+    "pass": true
+  },
+  "K4": {
+    "file": "Tile_1_t45_dna.bmf",
+    "mean_radius_um_as_read": 10.177250769858757,
+    "mean_radius_um_doubled": 20.354501539717514,
+    "ratio": 2.0
+  },
+  "K2_K3": {
+    "Tile_1_dna": {
+      "meshes": 13,
+      "vertices": 2589,
+      "mosaic_foreground_fraction": 0.02877821799267508,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        318,
+        272,
+        269
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.16917728852838934,
+        "within_1um": 0.013904982618771726
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.6631904210119738
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_1_membrane": {
+      "meshes": 13,
+      "vertices": 9624,
+      "mosaic_foreground_fraction": 0.06970380562970786,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        318,
+        272,
+        269
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.1477556109725686,
+        "within_1um": 0.029197838736492104
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.8174355777223608
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_3_dna": {
+      "meshes": 13,
+      "vertices": 3593,
+      "mosaic_foreground_fraction": 0.04904377371470392,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        318,
+        281,
+        269
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.12774839966601725,
+        "within_1um": 0.024770386863345394
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.6946841079877539
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_3_membrane": {
+      "meshes": 13,
+      "vertices": 6649,
+      "mosaic_foreground_fraction": 0.10818152553061071,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        318,
+        281,
+        269
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.1213716348323056,
+        "within_1um": 0.027823732892164235
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.90494811249812
+      },
+      "pass_as_read": true,
+      "sensitive": false,
+      "result": "inconclusive"
+    },
+    "Tile_4_dna": {
+      "meshes": 20,
+      "vertices": 3375,
+      "mosaic_foreground_fraction": 0.031565378409217866,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        335,
+        290,
+        281
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.0962962962962963,
+        "within_1um": 0.011851851851851851
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.52
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_4_membrane": {
+      "meshes": 20,
+      "vertices": 7553,
+      "mosaic_foreground_fraction": 0.09234031096206292,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        335,
+        290,
+        281
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.13358930226400106,
+        "within_1um": 0.02833311267046207
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.7737322918045809
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_5_dna": {
+      "meshes": 33,
+      "vertices": 6651,
+      "mosaic_foreground_fraction": 0.05025543806361718,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        371,
+        317,
+        299
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.11381747105698391,
+        "within_1um": 0.015937453014584272
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.6577958201774169
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_5_membrane": {
+      "meshes": 33,
+      "vertices": 11290,
+      "mosaic_foreground_fraction": 0.11769957837867874,
+      "voxel_zyx_um": [
+        0.17380978097699554,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        371,
+        317,
+        299
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.11222320637732507,
+        "within_1um": 0.018069087688219663
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.8272807794508414
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_6_dna": {
+      "meshes": 29,
+      "vertices": 5190,
+      "mosaic_foreground_fraction": 0.03552143800713613,
+      "voxel_zyx_um": [
+        0.1738097809769956,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        377,
+        299,
+        301
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.1069364161849711,
+        "within_1um": 0.014065510597302504
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.41579961464354526
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    },
+    "Tile_6_membrane": {
+      "meshes": 29,
+      "vertices": 10622,
+      "mosaic_foreground_fraction": 0.09518584983982875,
+      "voxel_zyx_um": [
+        0.1738097809769956,
+        0.17380978535186747,
+        0.17380978535186747
+      ],
+      "shape_zyx": [
+        377,
+        299,
+        301
+      ],
+      "as_read": {
+        "inside": 1.0,
+        "within_1um": 1.0
+      },
+      "z_spacing_1um": {
+        "inside": 0.12841272829975522,
+        "within_1um": 0.041235172283939
+      },
+      "x_z_swapped": {
+        "inside": 1.0,
+        "within_1um": 0.6435699491621164
+      },
+      "pass_as_read": true,
+      "sensitive": true,
+      "result": "pass"
+    }
+  },
+  "outcome": "inconclusive"
+}

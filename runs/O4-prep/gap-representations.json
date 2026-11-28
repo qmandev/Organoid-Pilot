@@ -1,0 +1,35 @@
+{
+ "R1_split": {
+  "tracks_after_reload": 3,
+  "connected_across_gap": false,
+  "start_marker_at_t6": "StartMarker.UNSURE",
+  "t5_present": false,
+  "t5_interpolated_flag": null,
+  "observed_positions_flagged": 0,
+  "gap_partner_t4": null,
+  "gap_partner_t6": null,
+  "aut_bytes": 1327
+ },
+ "R2_interpolated": {
+  "tracks_after_reload": 3,
+  "connected_across_gap": true,
+  "start_marker_at_t6": "None",
+  "t5_present": true,
+  "t5_interpolated_flag": true,
+  "observed_positions_flagged": 0,
+  "gap_partner_t4": null,
+  "gap_partner_t6": null,
+  "aut_bytes": 1381
+ },
+ "R3_partner": {
+  "tracks_after_reload": 3,
+  "connected_across_gap": false,
+  "start_marker_at_t6": "StartMarker.UNSURE",
+  "t5_present": false,
+  "t5_interpolated_flag": null,
+  "observed_positions_flagged": 0,
+  "gap_partner_t4": "[26, 9, 3, 6]",
+  "gap_partner_t6": "[24, 8, 3, 4]",
+  "aut_bytes": 1426
+ }
+}

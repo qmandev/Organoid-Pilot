@@ -1,0 +1,84 @@
+Switch to module:  "Welcome"
+Switch to module:  "OrganoidMeasure"
+"Table" Reader has successfully read the file "/home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna-mosaic-measures.csv" "[0.00s]"
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+Generic Warning: In vtkMRMLSubjectHierarchyNode.cxx, line 3745
+vtkMRMLSubjectHierarchyNode::GetSubjectHierarchyNode: Invalid scene given
+
+
+void qSlicerSubjectHierarchyPluginLogic::onNodeAboutToBeRemoved(vtkObject*, vtkObject*) : Failed to access subject hierarchy node
+GetReferencingNodes: null node or referenced node
+"Table" Reader has successfully read the file "/home/hduser/organoid-pilot/runs/ui-controls/Tile_1_t45_dna_labels-measures.csv" "[0.01s]"
+Switch to module:  ""
+Switch to module:  ""

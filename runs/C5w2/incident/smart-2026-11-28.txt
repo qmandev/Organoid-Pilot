@@ -1,0 +1,6 @@
+DLBOXT430 /dev/sda ST1000LM048-2E71, smartctl 7.4, read 2026-11-28 ~09:10 EST after the reboot and fsck (user-run).
+Overall: PASSED. Error log: No Errors Logged.
+5 Reallocated_Sector_Ct raw 64 (norm 099, thresh 036)   <- baseline; no earlier reading exists
+197 Current_Pending_Sector 0; 198 Offline_Uncorrectable 0; 187 Reported_Uncorrect 0
+188 Command_Timeout 0; 199 UDMA_CRC_Error_Count 0; 184 End-to-End_Error 0
+194 Temperature now 34 C, worst recorded 57 C; 9 Power_On_Hours 13024; 193 Load_Cycle_Count 77586

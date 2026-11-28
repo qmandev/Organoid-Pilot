@@ -1,0 +1,49 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261127185830
+Username: WIN-S0HQLFNMTT2\Administrator
+RunAs User: WIN-S0HQLFNMTT2\Administrator
+Configuration Name: 
+Machine: WIN-S0HQLFNMTT2 (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\setup.ps1
+Process ID: 1588
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\c5\setup-transcript.txt
+
+=== fetch bundle ===
+
+=== check every file against the box's manifest ===
+all files match
+
+=== Python 3.9.13 installer: MD5 and signature ===
+signature: Valid CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+
+=== install Python 3.9.13 (to C:\c5\py39, no PATH change) ===
+Python 3.9.13
+
+=== venv and the app's pinned requirements ===
+
+
+=== run the app (organoid-c5-windows/v1 driver) ===
+PS>TerminatingError(python.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Matplotlib is building the font cache; this may take a moment."
+>> TerminatingError(python.exe): "The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Matplotlib is building the font cache; this may take a moment."
+The running command stopped because the preference variable "ErrorActionPreference" or common parameter is set to Stop: Matplotlib is building the font cache; this may take a moment.
+python.exe : Matplotlib is building the font cache; this may take a moment.
+At C:\c5\setup.ps1:39 char:1
++ & $vp C:\c5\c5_app_win.py 2>&1 | Tee-Object -FilePath C:\c5\app-conso ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Matplotlib is b... take a moment.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+**********************
+Windows PowerShell transcript end
+End time: 20261127192647
+**********************

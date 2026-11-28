@@ -1,0 +1,66 @@
+{
+    "dm3d": "1.7.0 (381cb8a)",
+    "image": {
+        "file": "F8a_imagej.tif",
+        "width": 20,
+        "height": 14,
+        "slices": 10,
+        "pixelWidth": 0.25,
+        "pixelHeight": 0.5,
+        "pixelDepth": 2.0,
+        "unit": "micron",
+        "xOrigin": 0.0,
+        "yOrigin": 0.0,
+        "zOrigin": 0.0
+    },
+    "cases": {
+        "inside": {
+            "box_lo_um": [
+                0.375,
+                0.75,
+                3.0
+            ],
+            "box_hi_um": [
+                4.375,
+                5.75,
+                15.0
+            ],
+            "SCALE": 20.0,
+            "offsets": [
+                0.125,
+                0.175,
+                0.5
+            ],
+            "pixel_dimensions": [
+                0.25,
+                0.5,
+                2.0
+            ],
+            "frame": 0
+        },
+        "past_edge": {
+            "box_lo_um": [
+                -0.625,
+                0.75,
+                3.0
+            ],
+            "box_hi_um": [
+                3.375,
+                5.75,
+                15.0
+            ],
+            "SCALE": 20.0,
+            "offsets": [
+                0.125,
+                0.175,
+                0.5
+            ],
+            "pixel_dimensions": [
+                0.25,
+                0.5,
+                2.0
+            ],
+            "frame": 0
+        }
+    }
+}

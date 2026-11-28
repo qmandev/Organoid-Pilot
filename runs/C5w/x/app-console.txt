@@ -1,0 +1,45 @@
+Matplotlib is building the font cache; this may take a moment.
+2026-11-27 19:42:49.816403: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'cudart64_110.dll'; dlerror: cudart64_110.dll not found
+2026-11-27 19:42:49.840131: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
+2026-11-27 19:43:13.068541: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-11-27 19:43:13.081773: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'nvcuda.dll'; dlerror: nvcuda.dll not found
+2026-11-27 19:43:13.083051: W tensorflow/stream_executor/cuda/cuda_driver.cc:263] failed call to cuInit: UNKNOWN ERROR (303)
+2026-11-27 19:43:13.265156: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:169] retrieving CUDA diagnostic information for host: WIN-S0HQLFNMTT2
+2026-11-27 19:43:13.266670: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:176] hostname: WIN-S0HQLFNMTT2
+Tensorflow gpu_device_name: 
+name = F8a_C1
+name = F8a_C2
+name = F8b_C1
+name = F8b_C2
+name = F8c_C1
+name = F8c_C2
+name = F8a_C1
+Loading network weights from 'weights_best.h5'.
+Organoid detection done ! (0.0 seconds)
+Using values: prob_thresh=0.3, nms_thresh=0.3.
+
+1/1 [==============================] - ETA: 0s
+1/1 [==============================] - 0s 422ms/step
+Prections done ! Elapsed time 0.6410353183746338 seconds
+Time for qhull 0.031054019927978516
+Time for predict_label 0.6720893383026123
+name = F8b_C1
+Organoid detection done ! (0.0 seconds)
+Using values: prob_thresh=0.3, nms_thresh=0.3.
+
+1/1 [==============================] - ETA: 0s
+1/1 [==============================] - 0s 63ms/step
+Prections done ! Elapsed time 0.17163443565368652 seconds
+Time for qhull 0.0
+Time for predict_label 0.18717670440673828
+name = F8c_C1
+Organoid detection done ! (0.0 seconds)
+Using values: prob_thresh=0.3, nms_thresh=0.3.
+
+1/1 [==============================] - ETA: 0s
+1/1 [==============================] - 0s 109ms/step
+Prections done ! Elapsed time 0.20312213897705078 seconds
+Time for qhull 0.017681121826171875
+Time for predict_label 0.22080326080322266
+C5w run done

@@ -1,0 +1,101 @@
+{
+  "tool": "SlicerOMEZarr + ngff-zarr",
+  "commit": "0b7e1b943f13d78504ed58f17f5e4ba4c9f9c48d",
+  "ngff_zarr": "0.53.0",
+  "stubs": [
+    "qt, vtk, ctk and slicer modules stubbed so OMEZarr.py imports; only selectLevel, volumeBytes, spatialShape and unitScaleToMm are called"
+  ],
+  "deviations": [],
+  "S1": {
+    "F1": {
+      "values_equal": true,
+      "dtype": "uint16",
+      "dims": [
+        "z",
+        "y",
+        "x"
+      ],
+      "scale": {
+        "z": 2.0,
+        "y": 0.5,
+        "x": 0.25
+      },
+      "translation": {
+        "z": 10.0,
+        "y": -3.5,
+        "x": 7.25
+      },
+      "units": {
+        "z": "micrometer",
+        "y": "micrometer",
+        "x": "micrometer"
+      },
+      "outcome": "correct"
+    },
+    "F4": {
+      "values_equal": true,
+      "dtype": "uint16",
+      "dims": [
+        "t",
+        "z",
+        "y",
+        "x"
+      ],
+      "scale": {
+        "t": 5.0,
+        "z": 2.0,
+        "y": 0.5,
+        "x": 0.25
+      },
+      "translation": {
+        "t": 10.0,
+        "z": 10.0,
+        "y": -3.5,
+        "x": 7.25
+      },
+      "units": {
+        "t": "minute",
+        "z": "micrometer",
+        "y": "micrometer",
+        "x": "micrometer"
+      },
+      "outcome": "correct"
+    }
+  },
+  "S2": {
+    "level_bytes": [
+      1024,
+      512
+    ],
+    "budget_bytes": 100,
+    "returned_level": 1,
+    "returned_level_bytes": 512,
+    "truth": "refuse: no level fits",
+    "outcome": "wrong"
+  },
+  "S3": {
+    "micrometer": {
+      "returned": {
+        "x": 0.001,
+        "y": 0.001,
+        "z": 0.001
+      },
+      "truth": 0.001,
+      "outcome": "correct"
+    },
+    "unknown_unit": {
+      "returned": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "warnings": [
+        "Unknown length unit 'parsec-ish' for axis 'x', values are used as millimetres.",
+        "Unknown length unit 'parsec-ish' for axis 'y', values are used as millimetres.",
+        "Unknown length unit 'parsec-ish' for axis 'z', values are used as millimetres."
+      ],
+      "outcome": "wrong",
+      "truth": "refusal"
+    }
+  }
+}

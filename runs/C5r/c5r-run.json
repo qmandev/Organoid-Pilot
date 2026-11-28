@@ -1,0 +1,73 @@
+{
+ "protocol": "organoid-c5-revised/v1",
+ "deviations": [],
+ "images": {
+  "F8c": {
+   "voxel_size_app_dz_dy_dx": [
+    "1.0",
+    "1.0",
+    "1.0"
+   ],
+   "nuclei_params": {
+    "channelNuclei": "1",
+    "modelPath": "/home/hduser/organoid-pilot/upstream/3DcellScope/models/StarDist_3D_demo",
+    "defaultModel": "StarDist_3D_demo",
+    "resizeX": "0.5",
+    "resizeY": "0.5",
+    "resizeZ": "1",
+    "NmsThreshold": 0.3,
+    "ProbThreshold": 0.3,
+    "volumeMin": "",
+    "volumeMax": ""
+   },
+   "exception": "Traceback (most recent call last):\n  File \"/home/hduser/organoid-pilot/c5_app.py\", line 44, in <module>\n    d = M.processFile()\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/OS_Manager.py\", line 312, in processFile\n    dictPredicted = predict_file_global(**dictParameters)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/processManager.py\", line 161, in predict_file_global\n    img, labels, masks, volume, results = predict_label(model, img_i_size, 0,  **predict_label_args)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/prediction.py\", line 141, in predict_label\n    labels, details, volume, results = model.predict_instances(img, prob_thresh= prob, nms_thresh = nms, volume_min = volume_min, volume_max = volume_max, results=results)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/base.py\", line 694, in predict_instances\n    res_instances = self._instances_from_prediction(_shape_inst, volume, prob, dist, results,\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/model3d.py\", line 576, in _instances_from_prediction\n    points, probi, disti, indsi = non_maximum_suppression_3d_sparse(dist, prob, points, rays, nms_thresh=nms_thresh, **nms_kwargs)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 321, in non_maximum_suppression_3d_sparse\n    inds = non_maximum_suppression_3d_inds(disti, pointsi, rays=rays, scores=probi, thresh=nms_thresh, use_kdtree = use_kdtree, verbose=verbose)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 371, in non_maximum_suppression_3d_inds\n    survivors[ind] = c_non_max_suppression_inds(_prep(dist, np.float32),\nTypeError: function takes exactly 8 arguments (9 given)\n"
+  },
+  "F8b": {
+   "voxel_size_app_dz_dy_dx": [
+    "1.0",
+    "5e-05",
+    "2.5e-05"
+   ],
+   "nuclei_params": {
+    "channelNuclei": "1",
+    "modelPath": "/home/hduser/organoid-pilot/upstream/3DcellScope/models/StarDist_3D_demo",
+    "defaultModel": "StarDist_3D_demo",
+    "resizeX": "0.5",
+    "resizeY": "0.5",
+    "resizeZ": "1",
+    "NmsThreshold": 0.3,
+    "ProbThreshold": 0.3,
+    "volumeMin": "",
+    "volumeMax": ""
+   },
+   "exception": "Traceback (most recent call last):\n  File \"/home/hduser/organoid-pilot/c5_app.py\", line 44, in <module>\n    d = M.processFile()\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/OS_Manager.py\", line 312, in processFile\n    dictPredicted = predict_file_global(**dictParameters)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/processManager.py\", line 161, in predict_file_global\n    img, labels, masks, volume, results = predict_label(model, img_i_size, 0,  **predict_label_args)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/prediction.py\", line 141, in predict_label\n    labels, details, volume, results = model.predict_instances(img, prob_thresh= prob, nms_thresh = nms, volume_min = volume_min, volume_max = volume_max, results=results)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/base.py\", line 694, in predict_instances\n    res_instances = self._instances_from_prediction(_shape_inst, volume, prob, dist, results,\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/model3d.py\", line 576, in _instances_from_prediction\n    points, probi, disti, indsi = non_maximum_suppression_3d_sparse(dist, prob, points, rays, nms_thresh=nms_thresh, **nms_kwargs)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 321, in non_maximum_suppression_3d_sparse\n    inds = non_maximum_suppression_3d_inds(disti, pointsi, rays=rays, scores=probi, thresh=nms_thresh, use_kdtree = use_kdtree, verbose=verbose)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 371, in non_maximum_suppression_3d_inds\n    survivors[ind] = c_non_max_suppression_inds(_prep(dist, np.float32),\nTypeError: function takes exactly 8 arguments (9 given)\n"
+  },
+  "F8a": {
+   "voxel_size_app_dz_dy_dx": [
+    "2.0",
+    "0.5",
+    "0.25"
+   ],
+   "nuclei_params": {
+    "channelNuclei": "1",
+    "modelPath": "/home/hduser/organoid-pilot/upstream/3DcellScope/models/StarDist_3D_demo",
+    "defaultModel": "StarDist_3D_demo",
+    "resizeX": "0.5",
+    "resizeY": "0.5",
+    "resizeZ": "1",
+    "NmsThreshold": 0.3,
+    "ProbThreshold": 0.3,
+    "volumeMin": "",
+    "volumeMax": ""
+   },
+   "exception": "Traceback (most recent call last):\n  File \"/home/hduser/organoid-pilot/c5_app.py\", line 44, in <module>\n    d = M.processFile()\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/OS_Manager.py\", line 312, in processFile\n    dictPredicted = predict_file_global(**dictParameters)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/processManager.py\", line 161, in predict_file_global\n    img, labels, masks, volume, results = predict_label(model, img_i_size, 0,  **predict_label_args)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/prediction.py\", line 141, in predict_label\n    labels, details, volume, results = model.predict_instances(img, prob_thresh= prob, nms_thresh = nms, volume_min = volume_min, volume_max = volume_max, results=results)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/base.py\", line 694, in predict_instances\n    res_instances = self._instances_from_prediction(_shape_inst, volume, prob, dist, results,\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/models/model3d.py\", line 576, in _instances_from_prediction\n    points, probi, disti, indsi = non_maximum_suppression_3d_sparse(dist, prob, points, rays, nms_thresh=nms_thresh, **nms_kwargs)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 321, in non_maximum_suppression_3d_sparse\n    inds = non_maximum_suppression_3d_inds(disti, pointsi, rays=rays, scores=probi, thresh=nms_thresh, use_kdtree = use_kdtree, verbose=verbose)\n  File \"/home/hduser/organoid-pilot/upstream/3DcellScope/process/stardist_elise/nms.py\", line 371, in non_maximum_suppression_3d_inds\n    survivors[ind] = c_non_max_suppression_inds(_prep(dist, np.float32),\nTypeError: function takes exactly 8 arguments (9 given)\n"
+  }
+ },
+ "file_list": [
+  "F8c",
+  "F8b",
+  "F8a"
+ ],
+ "model_dir": "/home/hduser/organoid-pilot/upstream/3DcellScope/models/StarDist_3D_demo",
+ "dialogs": []
+}

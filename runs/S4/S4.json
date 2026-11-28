@@ -1,0 +1,46 @@
+{
+ "check": "S4",
+ "slicer": "5.12.4 r34645",
+ "extension": "SlicerOMEZarr 0b7e1b943f13d78504ed58f17f5e4ba4c9f9c48d (audited snapshot, module path)",
+ "ngff_zarr": "0.53.0",
+ "fixture_ids_per_t": [
+  [
+   1
+  ],
+  [],
+  [
+   2,
+   3
+  ]
+ ],
+ "label_groups_seen": [
+  "cells"
+ ],
+ "t2_label_nodes": [
+  "F4_cells"
+ ],
+ "t2_label_ids": [
+  1
+ ],
+ "t2_label_time_attr": [
+  "0"
+ ],
+ "S4a_grade": "wrong",
+ "sequences": [
+  {
+   "name": "F4_sequence",
+   "unit": "minute",
+   "values": [
+    "0",
+    "5",
+    "10"
+   ]
+  }
+ ],
+ "S4b_times": [
+  0.0,
+  5.0,
+  10.0
+ ],
+ "S4b_grade": "wrong"
+}

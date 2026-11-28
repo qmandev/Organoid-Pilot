@@ -1,0 +1,99 @@
+{
+ "bmf": "/home/hduser/organoid-pilot/data/zenodo-7544194/extracted/unseen-data/meshes/Tile_1_t45_dna.bmf",
+ "label_node": "Tile_1_t45_dna_labels",
+ "criterion": "every vertex inside the image and >= 99 % within 1 um of a labelled voxel",
+ "pass": true,
+ "meshes": [
+  {
+   "model": "Tile_1_t45_dna.bmf track 0 (red) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 254.07683654382058,
+   "vtk_area_um2": 201.78867371798123
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 1 (blue) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 353.0946797672178,
+   "vtk_area_um2": 254.31972982096363
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 2 (green) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 247.7379304998846,
+   "vtk_area_um2": 197.02898363026958
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 3 (artichoke) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 219.32028392182465,
+   "vtk_area_um2": 192.26229799154117
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 4 (auburn) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 228.10040172759398,
+   "vtk_area_um2": 193.76055729646535
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 5 (pink) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 233.61884966343695,
+   "vtk_area_um2": 208.75799894717713
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 6 (barn red) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 234.3060461841703,
+   "vtk_area_um2": 202.42761659026527
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 7 (blue green) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 261.0265393429508,
+   "vtk_area_um2": 210.45465359967446
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 8 (bronze) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 204.0289850109649,
+   "vtk_area_um2": 177.24917017685985
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 9 (cafe noir) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 278.01399208413255,
+   "vtk_area_um2": 219.46837134435543
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 10 (catalina blue) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 303.48258339877907,
+   "vtk_area_um2": 227.8421785534701
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 11 (copper) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 475.58170813401676,
+   "vtk_area_um2": 308.98823695042677
+  },
+  {
+   "model": "Tile_1_t45_dna.bmf track 12 (cyan cobalt blue) t0",
+   "inside": 1.0,
+   "near": 1.0,
+   "vtk_volume_um3": 225.99871390383305,
+   "vtk_area_um2": 184.92926433716184
+  }
+ ]
+}

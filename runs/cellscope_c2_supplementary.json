@@ -1,0 +1,17 @@
+{
+  "note": "supplementary, not organoid-local/v1",
+  "truth": {
+    "extent_x_um": 6.0,
+    "extent_y_um": 12.0,
+    "extent_z_um": 24.0,
+    "elongation": 2.0,
+    "volume_um3_continuous": 904.7786842338604
+  },
+  "reported": {
+    "equivalent_ellipsoid_diameter_X_um": 11.96804391605396,
+    "equivalent_ellipsoid_diameter_Y_um": 6.031933226853475,
+    "equivalent_ellipsoid_diameter_Z_um": 24.1277329074139,
+    "elongation": 1.984114124933214,
+    "volume_um3": 912.0
+  }
+}

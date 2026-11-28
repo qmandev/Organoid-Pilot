@@ -1,0 +1,19 @@
+[
+ {
+  "name": "F4",
+  "class": "vtkMRMLScalarVolumeNode",
+  "time_attr": "2",
+  "ids_or_values": [
+   2,
+   3
+  ]
+ },
+ {
+  "name": "F4_cells",
+  "class": "vtkMRMLLabelMapVolumeNode",
+  "time_attr": "0",
+  "ids_or_values": [
+   1
+  ]
+ }
+]
