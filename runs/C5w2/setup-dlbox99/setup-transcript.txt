@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261203180744
+Username: WIN-26PDGIFKL7H\Administrator
+RunAs User: WIN-26PDGIFKL7H\Administrator
+Configuration Name: 
+Machine: WIN-26PDGIFKL7H (Microsoft Windows NT 10.0.20348.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\setup_only_c5w2.ps1
+Process ID: 4004
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\c5\setup-transcript.txt
+
+=== fetch bundle ===
+
+=== check every file against the box's manifest ===
+all files match
+
+=== Python 3.9.13 installer: MD5 and signature ===
+signature: Valid CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+
+=== install Python 3.9.13 (to C:\c5\py39, no PATH change) ===
+Python 3.9.13
+
+=== venv and the app's pinned requirements ===
+
+
+=== send results back to the box ===
+**********************
+Windows PowerShell transcript end
+End time: 20261203181334
+**********************

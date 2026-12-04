@@ -1,0 +1,84 @@
+{
+ "protocol": "organoid-c5-windows/v2",
+ "deviations": [],
+ "images": {
+  "F10": {
+   "voxel_size_app_dz_dy_dx": [
+    "0.4",
+    "0.4",
+    "0.4"
+   ],
+   "resample_gui_default_xyz": [
+    "0.5",
+    "0.5",
+    "1"
+   ],
+   "nuclei_params": {
+    "channelNuclei": "1",
+    "modelPath": "C:\\c5\\3DcellScope\\models\\StarDist_3D_demo",
+    "defaultModel": "StarDist_3D_demo",
+    "resizeX": "1",
+    "resizeY": "1",
+    "resizeZ": "0.5",
+    "NmsThreshold": 0.3,
+    "ProbThreshold": 0.3,
+    "volumeMin": "",
+    "volumeMax": ""
+   },
+   "result_folder": "C:\\c5\\run\\inputs\\F10_nms0.3_prob0.3",
+   "mask_paths": "C:\\c5\\run\\inputs\\F10_nms0.3_prob0.3\\F10_nuclei-mask.tif",
+   "table_columns": [
+    "file",
+    "name_split_1",
+    "cell_Id",
+    "bb_X",
+    "bb_Y",
+    "bb_Z",
+    "bb_W",
+    "bb_H",
+    "bb_WZ",
+    "centroid_X",
+    "centroid_Y",
+    "centroid_Z",
+    "volume",
+    "elongation",
+    "roundness",
+    "equivalent_ellipsoid_diameter_X",
+    "equivalent_ellipsoid_diameter_Y",
+    "equivalent_ellipsoid_diameter_Z",
+    "bb_X_um",
+    "bb_Y_um",
+    "bb_Z_um",
+    "bb_W_um",
+    "bb_H_um",
+    "bb_WZ_um",
+    "centroid_X_um",
+    "centroid_Y_um",
+    "centroid_Z_um",
+    "volume_um3",
+    "equivalent_ellipsoid_diameter_X_um",
+    "equivalent_ellipsoid_diameter_Y_um",
+    "equivalent_ellipsoid_diameter_Z_um",
+    "max_intensity_value_C1",
+    "min_intensity_value_C1",
+    "average_intensity_value_C1",
+    "standard_deviation_intensity_value_C1",
+    "sum_intensity_value_C1",
+    "snr_value_C1",
+    "max_intensity_value_C2",
+    "min_intensity_value_C2",
+    "average_intensity_value_C2",
+    "standard_deviation_intensity_value_C2",
+    "sum_intensity_value_C2",
+    "snr_value_C2"
+   ],
+   "objects": 132
+  }
+ },
+ "python": "3.9.13 (tags/v3.9.13:6de2ca5, May 17 2022, 16:36:42) [MSC v.1929 64 bit (AMD64)]",
+ "file_list": [
+  "F10"
+ ],
+ "model_dir": "C:\\c5\\3DcellScope\\models\\StarDist_3D_demo",
+ "dialogs": []
+}

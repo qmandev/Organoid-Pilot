@@ -1,0 +1,22 @@
+2026-12-03 18:14:36.185613: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'cudart64_110.dll'; dlerror: cudart64_110.dll not found
+2026-12-03 18:14:36.187282: I tensorflow/stream_executor/cuda/cudart_stub.cc:29] Ignore above cudart dlerror if you do not have a GPU set up on your machine.
+2026-12-03 18:14:42.086816: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX AVX2
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-03 18:14:42.092465: W tensorflow/stream_executor/platform/default/dso_loader.cc:64] Could not load dynamic library 'nvcuda.dll'; dlerror: nvcuda.dll not found
+2026-12-03 18:14:42.092941: W tensorflow/stream_executor/cuda/cuda_driver.cc:263] failed call to cuInit: UNKNOWN ERROR (303)
+2026-12-03 18:14:42.105029: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:169] retrieving CUDA diagnostic information for host: WIN-26PDGIFKL7H
+2026-12-03 18:14:42.105496: I tensorflow/stream_executor/cuda/cuda_diagnostics.cc:176] hostname: WIN-26PDGIFKL7H
+Tensorflow gpu_device_name: 
+name = F10_C1
+name = F10_C2
+name = F10_C1
+Loading network weights from 'weights_best.h5'.
+Organoid detection done ! (0.0 seconds)
+Using values: prob_thresh=0.3, nms_thresh=0.3.
+
+1/1 [==============================] - ETA: 0s
+1/1 [==============================] - 5s 5s/step
+Prections done ! Elapsed time 4.812439441680908 seconds
+Time for qhull 2.6874985694885254
+Time for predict_label 7.656175374984741
+C5w2 run done

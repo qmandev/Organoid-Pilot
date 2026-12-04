@@ -1,0 +1,5 @@
+﻿c5w2 started 2026-12-03T18:14:27.2712309-08:00
+fixtures\F10_nuclei_C2.tif bda04a4d838c6567b6388dbb0c49d63eb1a17d546b1ae7d71064d5285c0de1ca ok
+fixtures\F10_nuclei_C1.tif bda04a4d838c6567b6388dbb0c49d63eb1a17d546b1ae7d71064d5285c0de1ca ok
+c5w2_app_win.py f6f51c29da8fa43b2d301b84a19d3e731497371ba6dcadbde085d90007a0c38e ok
+app exit code 0, ended 2026-12-03T18:14:58.2095506-08:00
