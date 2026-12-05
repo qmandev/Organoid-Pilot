@@ -1,0 +1,47 @@
+{
+ "file": "Figure_3-4_Organoid_blue_mPO_Hyperstack_0-48h.tif",
+ "shape_tzyx": [
+  96,
+  31,
+  133,
+  174
+ ],
+ "channel_rule": "single channel",
+ "time_points": [
+  0,
+  48,
+  95
+ ],
+ "per_time": [
+  {
+   "t": 0,
+   "w_z_um": 7.24,
+   "w_y_um": 12.861,
+   "w_x_um": 11.57,
+   "r": 0.593,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.0,
+   "slices": 31
+  },
+  {
+   "t": 48,
+   "w_z_um": 7.502,
+   "w_y_um": 11.497,
+   "w_x_um": 12.297,
+   "r": 0.631,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.0,
+   "slices": 31
+  },
+  {
+   "t": 95,
+   "w_z_um": 7.333,
+   "w_y_um": 10.544,
+   "w_x_um": 11.866,
+   "r": 0.654,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.0,
+   "slices": 31
+  }
+ ]
+}

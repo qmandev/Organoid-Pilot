@@ -1,0 +1,23 @@
+{
+ "dataset": "Zenodo 4419984 (record 4419985), Hof et al. image data, CC BY 4.0",
+ "paper": "Hof L, Moreth T, Koch M, et al. Long-term live imaging and multiscale analysis identify heterogeneity and core principles of epithelial organoid morphogenesis. BMC Biol 2021;19:37. doi:10.1186/s12915-021-00958-w; PMC7903752",
+ "read_from": "Europe PMC open-access full text (PMC7903752, fullTextXML), 2026-12-04",
+ "voxel_size_um_xyz": [1.02, 1.02, 2.00],
+ "frame_interval_min": 30,
+ "source_quotes": {
+  "Fig. 4 legend (mPO, Figs 3-4 recording)": "Microscope: Zeiss Lightsheet Z.1; objective lenses: detection: W Plan-Apochromat × 20/1.0, illumination: Zeiss LSFM × 10/0.2; laser lines: 561 nm; filters: laser block filter (LBF) 405/488/561; voxel size: 1.02 × 1.02 × 2.00 μm3; recording interval: 30 min",
+  "Additional file 9: Fig. S8 legend (mPO rotation, size oscillation, ...)": "Microscope fluorescence images: Zeiss Lightsheet Z.1; Plan S 1.0x FWD 81 mm, detection: W Plan-Apochromat 20x/1.0, illumination: Zeiss LSFM 10x/0.2; laser lines: 561 nm; filters: laser block filter (LBF) 405/488/561; voxel size: 1.02 × 1.02 × 2.00 μm3; recording interval: 30 min",
+  "Methods, Image acquisition": "The mPO cells expressed Rosa26-nTnG and were exited with a 561 nm laser.",
+  "Results": "In both pipelines, we choose a time resolution of 30 min to capture the growth behaviour of organoids."
+ },
+ "not_these_values": "Fig. S8's luminal-dynamics panels are bright-field (Zeiss Axio Observer Z.1, Plan-Apochromat 5x/0.16, voxel size 1.26 × 1.26 × 4 μm3, avg. z-projection); none of the four tested files is one of them.",
+ "files_checked_headers_only": {
+  "method": "HTTP range request, first 64 KB of each file from zenodo.org; no image data downloaded; DLBOXT430 not touched",
+  "Figure_3-4_Organoid_blue_mPO_Hyperstack_0-48h.tif": {"xy_px": [174, 133], "slices": 31, "frames": 96, "file_calibration": "96 px/inch (screen default)", "frames_vs_paper": "96 frames x 30 min = 0-47.5 h, matches the file name 0-48h"},
+  "SupplementaryFigure_8_SizeOscillationEvents_mPO_Organoid-1_Hyperstack.tif": {"xy_px": [247, 242], "slices": 61, "frames": 14, "file_calibration": "300 px/inch (print default)"},
+  "SupplementaryFigure_8_Rotation_mPO_Organoid-1_Hyperstack.tif": {"xy_px": [155, 157], "slices": 37, "frames": 11, "file_calibration": "300 px/inch (print default)"},
+  "SupplementaryFigure_8_Rotation_mPO_Organoid-3_Hyperstack.tif": {"xy_px": [136, 125], "slices": 38, "frames": 19, "file_calibration": "300 px/inch (print default)"}
+ },
+ "open_check": "With these values every stack is about half as deep as it is wide (e.g. 252 x 247 um laterally, 61 x 2 um = 122 um deep). Tight z-cropping or flattening in the cuvette would explain it, but so would a larger true z step. Check on the image data (e.g. nucleus extent in XZ against XY) before any physical measurement of depth, volume or area relies on z = 2.00 um.",
+ "use": "Organoid Measure still refuses the files' own calibration. A caller supplies Calibration(1.02, 1.02, 2.00 um) and TimeAxis(30, 'min') with source = this record; both are published values, not file metadata."
+}

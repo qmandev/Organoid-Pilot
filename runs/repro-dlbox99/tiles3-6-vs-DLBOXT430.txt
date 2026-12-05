@@ -1,0 +1,8 @@
+Tile 3 dna      columns same: True (+ -); discrete diffs 0; continuous cells differing 27, max rel 4.0e-16 (principal_diameter_3_um)
+Tile 3 membrane columns same: True (+ -); discrete diffs 0; continuous cells differing 30, max rel 9.6e-16 (principal_diameter_3_um)
+Tile 4 dna      columns same: True (+ -); discrete diffs 0; continuous cells differing 54, max rel 4.7e-16 (elongation)
+Tile 4 membrane columns same: True (+ -); discrete diffs 0; continuous cells differing 40, max rel 1.0e-15 (flatness)
+Tile 5 dna      columns same: True (+ -); discrete diffs 0; continuous cells differing 92, max rel 6.4e-16 (principal_diameter_3_um)
+Tile 5 membrane columns same: True (+ -); discrete diffs 0; continuous cells differing 69, max rel 6.1e-16 (principal_diameter_1_um)
+Tile 6 dna      columns same: True (+ -); discrete diffs 0; continuous cells differing 68, max rel 4.4e-16 (flatness)
+Tile 6 membrane columns same: True (+ -); discrete diffs 0; continuous cells differing 57, max rel 6.2e-16 (principal_diameter_3_um)

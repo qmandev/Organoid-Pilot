@@ -1,0 +1,47 @@
+{
+ "file": "SupplementaryFigure_8_SizeOscillationEvents_mPO_Organoid-1_Hyperstack.tif",
+ "shape_tzyx": [
+  14,
+  61,
+  242,
+  247
+ ],
+ "channel_rule": "RGB, channels identical: channel 0",
+ "time_points": [
+  0,
+  7,
+  13
+ ],
+ "per_time": [
+  {
+   "t": 0,
+   "w_z_um": 7.42,
+   "w_y_um": 12.32,
+   "w_x_um": 12.74,
+   "r": 0.592,
+   "first_slice_frac": 0.172,
+   "last_slice_frac": 0.0,
+   "slices": 61
+  },
+  {
+   "t": 7,
+   "w_z_um": 7.465,
+   "w_y_um": 11.977,
+   "w_x_um": 13.216,
+   "r": 0.593,
+   "first_slice_frac": 0.159,
+   "last_slice_frac": 0.0,
+   "slices": 61
+  },
+  {
+   "t": 13,
+   "w_z_um": 7.373,
+   "w_y_um": 12.516,
+   "w_x_um": 13.878,
+   "r": 0.559,
+   "first_slice_frac": 0.125,
+   "last_slice_frac": 0.0,
+   "slices": 61
+  }
+ ]
+}

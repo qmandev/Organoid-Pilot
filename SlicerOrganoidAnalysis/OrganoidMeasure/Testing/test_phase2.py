@@ -151,20 +151,26 @@ check("M3 DM3D frame: F9's physical vertices recovered", np.allclose(back, phys_
 
 # --- Real: §13.7's Tile 1 stores, and Tile 1's DM3D meshes --------------------
 OZ = PILOT / "data/zenodo-7544194/omezarr"
-BMF = PILOT / "data/zenodo-7544194/extracted/unseen-data/meshes"
-TIF = PILOT / "runs/measure-tile1"
-if (OZ / "Tile_1_t45_image.ome.zarr").exists():
-    # A temporary folder, never runs/: the recorded outputs in runs/measure-tile1-omezarr are not rewritten by tests.
+UNSEEN = PILOT / "data/zenodo-7544194/extracted/unseen-data"
+BMF = UNSEEN / "meshes"
+if (OZ / "Tile_1_t45_image.ome.zarr").exists() and (UNSEEN / "images/Tile_1_t45.tif").exists():
+    # A temporary folder, never runs/: the recorded outputs in runs/measure-tile1(-omezarr) are not rewritten by tests.
     out = Path(tempfile.mkdtemp(prefix="organoid-phase2-tile1-"))
+    from OrganoidMeasureLib import COLUMNS, measure_tiffs
     for kind in ("dna", "membrane"):
         meta = measure_omezarr(OZ / "Tile_1_t45_image.ome.zarr", OZ / f"Tile_1_t45_{kind}_labels.ome.zarr",
                                out / f"Tile_1_t45_{kind}.csv", meshes=BMF / f"Tile_1_t45_{kind}.bmf")
+        # R1 compares the two paths on the SAME machine. It used to read the TIFF-path tables recorded on the Mac
+        # (runs/measure-tile1), so on x86-64 it failed on arm64-vs-x86-64 rounding (≤ 8.4e-15 relative, §15.21)
+        # rather than on any difference between the paths. The TIFF path is now computed here, from the same files.
+        tmeta = measure_tiffs(UNSEEN / "images/Tile_1_t45.tif", UNSEEN / f"mosaics/Tile_1_t45_{kind}-mosaic.tif",
+                              "packed-rgb", out / f"Tile_1_t45_{kind}-tiffpath.csv")
         a = list(csv.DictReader(open(out / f"Tile_1_t45_{kind}.csv")))
-        b = list(csv.DictReader(open(TIF / f"Tile_1_t45_{kind}.csv")))
-        from OrganoidMeasureLib import COLUMNS
+        b = list(csv.DictReader(open(out / f"Tile_1_t45_{kind}-tiffpath.csv")))
         same = len(a) == len(b) and all(ra[c] == rb[c] for ra, rb in zip(a, b) for c in COLUMNS)
         check(f"R1 {kind}: OME-Zarr path equals the TIFF path, every measurement value",
-              same and meta["refusal"] is None, f"{len(a)} rows; refusal {meta['refusal']}")
+              same and meta["refusal"] is None and tmeta["refusal"] is None,
+              f"{len(a)} rows; refusal {meta['refusal']}; TIFF path {len(b)} rows, refusal {tmeta['refusal']}")
         m = list(csv.DictReader(open(out / f"Tile_1_t45_{kind}-meshes.csv")))
         matched = [r["label_id"] for r in m]
         check(f"R2 {kind}: 13 meshes, all closed, each matched to a distinct label",

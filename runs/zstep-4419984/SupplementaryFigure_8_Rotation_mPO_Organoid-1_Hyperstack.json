@@ -1,0 +1,47 @@
+{
+ "file": "SupplementaryFigure_8_Rotation_mPO_Organoid-1_Hyperstack.tif",
+ "shape_tzyx": [
+  11,
+  37,
+  157,
+  155
+ ],
+ "channel_rule": "single channel",
+ "time_points": [
+  0,
+  5,
+  10
+ ],
+ "per_time": [
+  {
+   "t": 0,
+   "w_z_um": 11.76,
+   "w_y_um": 9.908,
+   "w_x_um": 10.153,
+   "r": 1.172,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.199,
+   "slices": 37
+  },
+  {
+   "t": 5,
+   "w_z_um": 12.252,
+   "w_y_um": 9.758,
+   "w_x_um": 9.634,
+   "r": 1.264,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.175,
+   "slices": 37
+  },
+  {
+   "t": 10,
+   "w_z_um": 13.215,
+   "w_y_um": 10.265,
+   "w_x_um": 10.493,
+   "r": 1.273,
+   "first_slice_frac": 0.0,
+   "last_slice_frac": 0.0,
+   "slices": 37
+  }
+ ]
+}
