@@ -21,9 +21,10 @@
 /upstream/*
 !/upstream/COMMITS.txt
 
-# handoff: the results sheet only (the zip bundles fixtures)
+# handoff: the results sheet and the draft definitions only (the zip bundles fixtures)
 /handoff/*
 !/handoff/lab-results-sheet.csv
+!/handoff/measurement-definitions-draft-1.md
 
 # runs: text records only (JSON, CSV, TXT, logs, Markdown, checksums, timings)
 /runs/**
