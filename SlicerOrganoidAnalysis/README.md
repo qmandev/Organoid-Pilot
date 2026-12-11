@@ -21,6 +21,8 @@ licence and maintainer are decided (§12.4, §13.5). No data, weights or results
 - **In Slicer:** add `OrganoidMeasure/` to Additional module paths (Application Settings → Modules), restart,
   open Quantification → Organoid Measure. The first Load offers to install the pinned scikit-image 0.26.0
   and tifffile 2026.3.3 into Slicer's Python. The module's self-test (Reload and Test) builds F1's cuboid.
-  Not yet run in Slicer: no Slicer application is installed on the developer Mac.
+  Run in Slicer 5.12.4 (r34645): the self-test passes on the Mac (`~/Applications/Slicer-5.12.4.app`, amd64
+  under Rosetta) and on Linux, run headless with `xvfb-run` (DLBOXT430, then DLBOX99PU164, which replaced it); the
+  interactive panel was run over VNC on DLBOXT430 (OrganoidProject.md §15.5-15.8, §15.21-15.23).
 - **Calibration rule:** the module measures only label maps it loaded itself and tagged with the calibration
   it read, because Slicer gives an uncalibrated TIFF 1 mm spacing silently.
