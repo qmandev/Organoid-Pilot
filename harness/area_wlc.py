@@ -1,5 +1,5 @@
 """Weighted local-configuration (WLC) surface area, checked before it is offered to the researcher
-(OrganoidProject.md §15.2 candidate 3; §15.11 table). Synthetic only.
+(candidate 3 of the area options). Synthetic only.
 
 Method (Lindblad, Image Vis. Comput. 23 (2005) 111-122): every 2x2x2 window of the binary mask is classified by its
 configuration; area = sum over windows of a weight per configuration class. Classes: the 256 configurations under
@@ -13,7 +13,7 @@ fixed before any test result: each class starts at its own marching-cubes (level
 weights reproduce "MC 0.5" exactly; a weak ridge (lambda = 1e-4 of the mean diagonal of A'A) pulls every weight
 towards that start, so the planes set the weights they determine and the rest keep their MC values.
 The fit uses planes only; the test shapes and truths are area_options.py's, imported unchanged, so nothing is tuned
-on the test set. Reported as % bias against truth, like §15.11; no option is chosen here."""
+on the test set. Reported as % bias against truth, like the other options; no option is chosen here."""
 import itertools, json, math, sys
 from pathlib import Path
 import numpy as np

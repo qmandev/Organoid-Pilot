@@ -1,4 +1,4 @@
-"""Per-object voxel measurements, as OrganoidProject.md §14.2 drafts them.
+"""Per-object voxel measurements, as the draft definitions give them.
 
 DEFINITIONS_VERSION names that draft. It is not agreed with the researcher;
 when the definitions are frozen, the version changes and this module follows.
@@ -27,7 +27,7 @@ import numpy as np
 
 from .calibration import Calibration, Refusal
 
-DEFINITIONS_VERSION = "organoid-defs/draft-1 (OrganoidProject.md §14, not yet agreed with the researcher)"
+DEFINITIONS_VERSION = "organoid-defs/draft-1 (not yet agreed with the researcher)"
 
 COLUMNS = [
     "id", "voxels", "voxel_volume_um3", "mc_area_um2", "sphericity_voxel_mc",

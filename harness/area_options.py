@@ -1,4 +1,4 @@
-"""Surface-area estimator options for the researcher (OrganoidProject.md §15.2, §14.5 item 2). Synthetic only.
+"""Surface-area estimator options for the researcher. Synthetic only.
 Truth from geometry: sphere 4πr²; ellipsoid by numerical integration of its parametric surface; F1 cuboid 256 µm².
 Estimators: MC on the binary mask at 0.5 (current draft); MC after Gaussian smoothing (sigma 0.5 and 1.0 voxel,
 in voxel units per axis); ITK's perimeter (SimpleITK LabelShapeStatistics, Slicer's Segment Statistics estimator);

@@ -1,4 +1,4 @@
-"""TIFF axes and DPI calibration (OrganoidProject.md §15.11): found on Zenodo 4419984's hyperstacks.
+"""TIFF axes and DPI calibration: found on Zenodo 4419984's hyperstacks.
 Run: envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_tiff_axes.py"""
 import sys, tempfile
 from pathlib import Path

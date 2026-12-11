@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16.3...3.19.7 FATAL_ERROR)
 
 project(SlicerOrganoidAnalysis)
 
-# Provisional name and metadata (OrganoidProject.md §12.4): the repository owner,
+# Provisional name and metadata: the repository owner,
 # licence and maintainer are not decided; nothing here is published.
 set(EXTENSION_HOMEPAGE "")
 set(EXTENSION_CATEGORY "Quantification")

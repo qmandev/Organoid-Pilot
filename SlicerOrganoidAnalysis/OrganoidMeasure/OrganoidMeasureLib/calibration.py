@@ -1,9 +1,9 @@
 """Reading a TIFF's physical calibration, and refusing when it is not known.
 
-OrganoidProject.md §14.1: voxel size comes from the image's own calibration
+Voxel size comes from the image's own calibration
 (x and y from XResolution/YResolution, z from ImageJ `spacing`, or OME
 PhysicalSize*), in micrometres. A missing z spacing or an unknown unit stops
-the measurement; it is never defaulted. §13 found two tools that default
+the measurement; it is never defaulted. The tool checks found two tools that default
 silently: 3DCellScope's TIFF reader (z = 1, OME sizes ignored) and
 SlicerOMEZarr's unit conversion (unknown unit = 1.0).
 

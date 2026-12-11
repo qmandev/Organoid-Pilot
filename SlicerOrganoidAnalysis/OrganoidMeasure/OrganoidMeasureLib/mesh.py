@@ -1,18 +1,17 @@
 """DM3D meshes: into the image's physical frame, measured, and matched to labels.
 
-OrganoidProject.md §10.6, §13.6 and §14.2.
 - **Frame.** A `.bmf` file holds DM3D's normalised coordinates and no
-  calibration (§13, D1). With the image's voxel size and shape, DM3D's own
+  calibration (check D1). With the image's voxel size and shape, DM3D's own
   convention (MeshImageStack.java 381cb8a, lines 180–197, 287–290) gives
   physical µm: phys = (norm + ext / (2·S))·S, ext = voxel size × voxel count
   per axis (x, y, z), S = max(ext). Then index = phys / voxel size, as in
-  §13.6's K2, so a voxel centre at index i sits at i × voxel size.
+  the calibration check's K2, so a voxel centre at index i sits at i × voxel size.
 - **Measures.** Mesh volume by signed tetrahedra from the origin, area as the
   sum of triangle areas, both unsmoothed. Only for a closed mesh (every edge
   in exactly two triangles); otherwise refused for that mesh, not estimated.
 - **Matching.** A mesh is matched to the label ID holding most of its vertices
   (each vertex rounded to its voxel), and the share of votes is reported.
-  Mesh and voxel measures are reported side by side, never mixed (§14.2).
+  Mesh and voxel measures are reported side by side, never mixed.
 """
 
 from __future__ import annotations

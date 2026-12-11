@@ -1,13 +1,13 @@
 """Time series: the time axis declared, label identity checked, growth reported in physical time.
 
-OrganoidProject.md §12.3-§12.4 Phase 5: growth curves only after the temporal gates pass.
+Phase 5: growth curves only after the temporal gates pass.
 - **Time axis.** A frame interval and its unit, the numbering base of frame names (Zenodo 7544194's "t45" is
-  frame index 44: 1-based, §15.10) and an optional start time are declared by the caller. None is ever assumed:
-  the files seen so far carry no interval (§15.10) or a wrong one (§15.12).
+  frame index 44: 1-based) and an optional start time are declared by the caller. None is ever assumed:
+  the files seen so far carry no interval, or a wrong one (OrganoidTracker's reader).
 - **Identity gate.** Equal IDs at consecutive measured frames are claimed to be one object. The claim is checked:
   the object must overlap itself (IoU over the two masks, in voxels) and must not move further than a declared
   limit (µm, centroid to centroid). A failure is reported per ID and blocks that ID's growth series.
-- **Gaps.** A frame where an ID is absent is a gap: recorded, never interpolated (§12.2, O2).
+- **Gaps.** A frame where an ID is absent is a gap: recorded, never interpolated (O2).
 """
 
 from __future__ import annotations

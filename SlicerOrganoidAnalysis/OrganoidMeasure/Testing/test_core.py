@@ -2,7 +2,7 @@
 
 Truths come from ~/organoid-pilot/fixtures/MANIFEST.json, computed from
 geometry by harness/make_fixtures.py, never by this code. Tolerances are
-OrganoidProject.md §14.3's software-correctness ones. Run:
+the draft definitions' software-correctness ones. Run:
 
     envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_core.py
 
@@ -69,7 +69,7 @@ check("F1 elongation within 10 % (3DCellScope gave 1.60)", rel(r["elongation"], 
       f"{r['elongation']:.4f} vs {t['elongation']}")
 check("F1 flatness within 10 % (truth 5/4)", rel(r["flatness"], 1.25) <= 0.10, f"{r['flatness']:.4f} vs 1.25")
 # Marching cubes rounds the cuboid's edges and corners, so its area is below
-# the box's 256 µm²; recorded, with no pass line (a digitised mask, §12.1).
+# the box's 256 µm²; recorded, with no pass line (a digitised mask).
 check("F1 marching-cubes area recorded", r["mc_area_um2"] > 0, f"{r['mc_area_um2']:.2f} µm² vs box 256 µm² (not graded)")
 check("F1 one piece", r["pieces"] == 1, f"pieces {r['pieces']}, touches_border {r['touches_border']} (recorded)")
 
@@ -81,11 +81,11 @@ d = [r[f"principal_diameter_{k}_um"] for k in (1, 2, 3)]
 check("F2 principal diameters within 10 %", all(rel(a, b) <= 0.10 for a, b in zip(d, t["principal_diameters_um"])),
       f"{[round(x, 2) for x in d]} vs {t['principal_diameters_um']}")
 check("F2 elongation within 10 %", rel(r["elongation"], t["elongation"]) <= 0.10, f"{r['elongation']:.3f} vs {t['elongation']}")
-# 3 %: organoid-local/v1's H1 tolerance for this same fixture (§13.1 rounds its 2.01 % to "2.0 %").
+# 3 %: organoid-local/v1's H1 tolerance for this same fixture (its record rounds 2.01 % to "2.0 %").
 check("F2 volume within 3 % of the continuous ellipsoid (H1)", rel(r["voxel_volume_um3"], t["volume_um3_continuous"]) <= 0.03,
       f"{r['voxel_volume_um3']:.1f} vs {t['volume_um3_continuous']:.1f}")
 
-# A long-z ellipsoid (§13.3: 3DCellScope swapped X and Y on this shape).
+# A long-z ellipsoid (3DCellScope swapped X and Y on this shape).
 sp = (1.0, 0.5, 0.25)
 z, y, x = np.mgrid[0:40, 0:40, 0:60]
 Z, Y, X = (z - 19.5) * sp[0], (y - 19.5) * sp[1], (x - 29.5) * sp[2]
@@ -95,12 +95,12 @@ d = [r[f"principal_diameter_{k}_um"] for k in (1, 2, 3)]
 check("ELZ long-z ellipsoid diameters 24, 12, 6 within 10 %",
       all(rel(a, b) <= 0.10 for a, b in zip(d, (24, 12, 6))), f"{[round(v, 2) for v in d]}")
 
-# --- A sphere: marching-cubes area within 3 % of 4πr² (§14.3) ------------------
-# §14.3 proposed this line before any test. Binary-mask marching cubes at
+# --- A sphere: marching-cubes area within 3 % of 4πr² (draft) ------------------
+# The draft definitions proposed this line before any test. Binary-mask marching cubes at
 # level 0.5 overstates a digitised sphere's area by 7-9 % at every radius
 # tried (10-30 voxels), so this check fails against the draft definition.
 # It is left failing: the estimator or the tolerance is the researcher's
-# decision (§14.5 item 2), not one to make after seeing the result.
+# decision, not one to make after seeing the result.
 rad = 12
 g = np.mgrid[0:2 * rad + 5, 0:2 * rad + 5, 0:2 * rad + 5] - (rad + 2)
 sphere = ((g ** 2).sum(axis=0) <= rad ** 2).astype(np.uint32)
@@ -122,7 +122,7 @@ try:
 except Refusal as e:
     check("F3 narrowed to int16 refused", True, str(e))
 
-# --- Packed RGB decoding (§13.7) ----------------------------------------------
+# --- Packed RGB decoding ----------------------------------------------
 rgb = np.zeros((2, 2, 2, 3), np.uint8)
 rgb[0, 0, 0] = (0, 0, 13)
 rgb[1, 1, 1] = (0, 156, 64)          # 156·256 + 64 = 40000

@@ -1,6 +1,6 @@
-"""The lineage gate (OrganoidProject.md §12.3, §15.12-§15.13): native .aut files read into a lineage.
+"""The lineage gate : native .aut files read into a lineage.
 Synthetic only. Truths are F5's (fixtures/MANIFEST.json), written here as constants so the test needs no fixture
-files: a division at time point 2 -> 3, and track C missing at time point 5, stored the three ways of §15.12.
+files: a division at time point 2 -> 3, and track C missing at time point 5, stored the three ways (R1-R3) of the O4 preparation.
 Run: envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_lineage.py"""
 import copy, json, sys
 from pathlib import Path
@@ -105,7 +105,7 @@ check("LN8 R3: the partner pair is not an observed link", (g3[0]["from"], g3[0][
 d = doc("R3"); d["positions"][6]["position_meta"]["gap_partner"] = [None, "[24, 4, 3, 4]"]
 check("LN8 one-sided partner refused", refused(lambda: parse_aut(d, calibration=CAL, times_min=TIMES), "does not name it back"))
 
-# LN9: the files OrganoidTracker itself saved in §15.12, when present (they are run outputs, not in Git).
+# LN9: the files OrganoidTracker itself saved in the O4 preparation, when present (they are run outputs, not in Git).
 o4 = Path(__file__).resolve().parents[3] / "runs" / "O4-prep"
 if (o4 / "R1_split.aut").exists():
     for name, kind in (("R1_split", "unlinked-start"), ("R2_interpolated", "interpolated"), ("R3_partner", "partner")):

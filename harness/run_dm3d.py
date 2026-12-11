@@ -63,6 +63,6 @@ ratio = (truth / np.where(b == 0, np.nan, b))
 out["D2"] = {"a_pixel_size_doubled_max_abs_error_um": float(np.max(np.abs(a - truth))),
              "b_pixel_size_kept_ratio_truth_over_recovered": sorted({round(float(r), 9) for r in ratio.ravel() if np.isfinite(r)}),
              "outcome": "correct" if np.allclose(a, truth, rtol=1e-9) and np.allclose(truth, 2 * b, rtol=1e-9) else "wrong",
-             "meaning": "(a) identical; (b) every coordinate off by exactly 2: the gate in OrganoidProject.md 11.4 is needed"}
+             "meaning": "(a) identical; (b) every coordinate off by exactly 2: the binned-image calibration gate is needed"}
 (ROOT / "runs" / "dm3d.json").write_text(json.dumps(out, indent=2))
 print(json.dumps({k: (v if k not in ("D1",) else {kk: vv for kk, vv in v.items() if "vertices" not in kk}) for k, v in out.items()}, indent=2))

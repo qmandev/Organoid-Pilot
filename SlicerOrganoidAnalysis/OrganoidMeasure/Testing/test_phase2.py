@@ -1,7 +1,7 @@
 """Phase 2: OME-Zarr reading with refusals, and DM3D meshes (no Slicer needed).
 
 Synthetic stores are written here with zarr from fixture truths; the real
-check uses §13.7's Tile 1 stores and Tile 1's DM3D meshes, if present. Run:
+check uses Tile 1's OME-Zarr stores and Tile 1's DM3D meshes, if present. Run:
 
     envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_phase2.py
 """
@@ -134,7 +134,7 @@ cube_t = np.array([[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5,
                    [2, 3, 7], [2, 7, 6], [1, 2, 6], [1, 6, 5], [0, 4, 7], [0, 7, 3]])
 box = cube_v * np.array([12.0, 5.0, 4.0])                 # F1's edges, µm
 vol, area = volume_area(box, cube_t)
-check("M1 closed box mesh: volume 240, area 256 within 1e-6 (§14.3)",
+check("M1 closed box mesh: volume 240, area 256 within 1e-6",
       abs(abs(vol) - 240) / 240 < 1e-6 and abs(area - 256) / 256 < 1e-6, f"{vol}, {area}")
 check("M2 closed detected; a missing triangle is not closed", closed(cube_t) and not closed(cube_t[:-1]), "")
 # DM3D frame: the normalised coordinates of known physical points map back.
@@ -149,7 +149,7 @@ back = to_physical(norm, cal, shape)[:, ::-1]
 check("M3 DM3D frame: F9's physical vertices recovered", np.allclose(back, phys_xyz, atol=1e-9),
       f"max error {np.abs(back - phys_xyz).max():.2e} µm")
 
-# --- Real: §13.7's Tile 1 stores, and Tile 1's DM3D meshes --------------------
+# --- Real: Tile 1's OME-Zarr stores, and Tile 1's DM3D meshes --------------------
 OZ = PILOT / "data/zenodo-7544194/omezarr"
 UNSEEN = PILOT / "data/zenodo-7544194/extracted/unseen-data"
 BMF = UNSEEN / "meshes"
@@ -161,7 +161,7 @@ if (OZ / "Tile_1_t45_image.ome.zarr").exists() and (UNSEEN / "images/Tile_1_t45.
         meta = measure_omezarr(OZ / "Tile_1_t45_image.ome.zarr", OZ / f"Tile_1_t45_{kind}_labels.ome.zarr",
                                out / f"Tile_1_t45_{kind}.csv", meshes=BMF / f"Tile_1_t45_{kind}.bmf")
         # R1 compares the two paths on the SAME machine. It used to read the TIFF-path tables recorded on the Mac
-        # (runs/measure-tile1), so on x86-64 it failed on arm64-vs-x86-64 rounding (≤ 8.4e-15 relative, §15.21)
+        # (runs/measure-tile1), so on x86-64 it failed on arm64-vs-x86-64 rounding (≤ 8.4e-15 relative)
         # rather than on any difference between the paths. The TIFF path is now computed here, from the same files.
         tmeta = measure_tiffs(UNSEEN / "images/Tile_1_t45.tif", UNSEEN / f"mosaics/Tile_1_t45_{kind}-mosaic.tif",
                               "packed-rgb", out / f"Tile_1_t45_{kind}-tiffpath.csv")
@@ -179,7 +179,7 @@ if (OZ / "Tile_1_t45_image.ome.zarr").exists() and (UNSEEN / "images/Tile_1_t45.
               f"{min(float(r['label_vote_share']) for r in m):.2f}")
         ratios = [float(r["mesh_over_voxel_volume"]) for r in m if r.get("mesh_over_voxel_volume")]
         aratios = [float(r["mesh_over_mc_area"]) for r in m if r.get("mesh_over_mc_area")]
-        check(f"R3 {kind}: mesh/voxel volume and mesh/MC area recorded (no pass line, §14.3)", bool(ratios),
+        check(f"R3 {kind}: mesh/voxel volume and mesh/MC area recorded (no pass line)", bool(ratios),
               f"volume {min(ratios):.3f}-{max(ratios):.3f}, area {min(aratios):.3f}-{max(aratios):.3f}")
 else:
     check("R real stores", True, "not present on this machine: skipped")

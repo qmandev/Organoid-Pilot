@@ -13,7 +13,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 X = ROOT / "data" / "zenodo-7544194" / "extracted"
 TILES = [1, 3, 4, 5, 6]
-out = {"protocol": "organoid-calib/v2", "tiles": TILES, "excluded": "Tile 2 (§11.6, the user's instruction)"}
+out = {"protocol": "organoid-calib/v2", "tiles": TILES, "excluded": "Tile 2 (its other frames trained the published models)"}
 
 
 def calib(path):

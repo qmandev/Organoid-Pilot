@@ -144,7 +144,7 @@ def main(argv=None) -> int:
     import argparse
     import json
 
-    p = argparse.ArgumentParser(description="Measure organoid label objects (OrganoidProject.md §14 draft).")
+    p = argparse.ArgumentParser(description="Measure organoid label objects (draft definitions).")
     p.add_argument("image", help="calibrated 3D TIFF (ImageJ or OME); its voxel size is used")
     p.add_argument("labels", help="label TIFF on the image's grid")
     p.add_argument("--decoding", choices=sorted(DECODINGS), required=True)

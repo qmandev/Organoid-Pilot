@@ -1,6 +1,6 @@
 """Reading OME-Zarr (NGFF 0.4 and 0.5) with its calibration checked.
 
-OrganoidProject.md §12.4 Phase 2 and §13's S2/S3: SlicerOMEZarr's
+Phase 2, and checks S2/S3: SlicerOMEZarr's
 `selectLevel` returned a level over the memory budget instead of refusing,
 and its `unitScaleToMm` gave an unknown unit a factor of 1.0. This reader
 refuses both, and also refuses a missing unit, a time axis without a chosen

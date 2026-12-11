@@ -1,12 +1,12 @@
 """OrganoidMeasure: a thin Slicer scripted module over OrganoidMeasureLib.
 
-OrganoidProject.md §12.4 Phase 1: load a calibrated 3D image and its label
-map, measure each object by the §14 draft definitions, and export a table
+Phase 1: load a calibrated 3D image and its label
+map, measure each object by the draft measurement definitions, and export a table
 with a sidecar (units, grid, algorithm, versions). No AI dependency.
 
 Calibration is never taken from a volume Slicer loaded by itself: Slicer
 gives an uncalibrated TIFF a 1 mm spacing without complaint, the silent
-default §13 found in other tools. So this module loads the TIFFs itself
+default found in other tools. So this module loads the TIFFs itself
 (reading ImageJ or OME calibration, refusing when z or the unit is unknown),
 tags the nodes with the calibration it read, and measures only tagged label
 maps. MRML lengths are millimetres; results are reported in micrometres.
@@ -26,7 +26,7 @@ from slicer.ScriptedLoadableModule import (ScriptedLoadableModule, ScriptedLoada
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-# The versions the reference harness uses (OrganoidProject.md §12.1 step 3).
+# The versions the reference harness uses.
 PINNED = {"skimage": "scikit-image==0.26.0", "tifffile": "tifffile==2026.3.3"}
 CAL_ATTR = "OrganoidMeasure.calibration"
 
@@ -36,11 +36,11 @@ class OrganoidMeasure(ScriptedLoadableModule):
         ScriptedLoadableModule.__init__(self, parent)
         parent.title = "Organoid Measure"
         parent.categories = ["Quantification"]
-        parent.contributors = ["SlicerOrganoidAnalysis contributors (provisional; OrganoidProject.md §12.4)"]
+        parent.contributors = ["SlicerOrganoidAnalysis contributors (provisional)"]
         parent.helpText = (
             "Measures each labelled object (nucleus or cell) in a calibrated 3D image: voxel volume, "
             "marching-cubes surface area, sphericity, principal diameters, elongation, flatness, pieces "
-            "and border contact, in micrometres. Definitions: OrganoidProject.md §14, a draft not yet "
+            "and border contact, in micrometres. Definitions: a draft not yet "
             "agreed with the researcher. Research use only; not a validated measurement.")
         parent.acknowledgementText = "Synthetic fixtures and Zenodo 7544194 (CC BY 4.0) were used in testing."
 
@@ -71,7 +71,7 @@ class OrganoidMeasureWidget(ScriptedLoadableModuleWidget):
         box.setLayout(form)
         self.layout.addWidget(box)
 
-        # Source: calibrated TIFFs, or OME-Zarr stores (OrganoidProject.md §15.5-15.6).
+        # Source: calibrated TIFFs, or OME-Zarr stores.
         self.sourceKind = qt.QComboBox()
         self.sourceKind.addItems(["TIFF", "OME-Zarr"])
         form.addRow("Source", self.sourceKind)
@@ -326,7 +326,7 @@ class OrganoidMeasureLogic(ScriptedLoadableModuleLogic):
 
     def check_overlay(self, models, label_node, within_um: float = 1.0):
         """For each model, the share of vertices inside the image and within `within_um` of a labelled
-        voxel, computed back through the label node's RAS→IJK matrix (§13.6's K2, in Slicer's frame)."""
+        voxel, computed back through the label node's RAS→IJK matrix (the calibration check's K2, in Slicer's frame)."""
         import numpy as np
         from scipy import ndimage
 

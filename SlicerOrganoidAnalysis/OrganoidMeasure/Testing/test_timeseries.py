@@ -1,4 +1,4 @@
-"""Phase 5 temporal gates (OrganoidProject.md §15.13). Synthetic only; truths fixed here, from geometry.
+"""Phase 5 temporal gates. Synthetic only; truths fixed here, from geometry.
 Run: envs/harness/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_timeseries.py"""
 import json, math, sys
 from pathlib import Path

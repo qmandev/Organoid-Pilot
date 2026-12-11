@@ -1,7 +1,7 @@
-"""OrganoidProject.md §12.4 Phase 3 cross-check: Slicer's Segment Statistics (ITK shape statistics via
+"""Phase 3 cross-check: Slicer's Segment Statistics (ITK shape statistics via
 LabelmapSegmentStatisticsPlugin, VTK closed-surface statistics) on Tile 1 t45, against Organoid Measure.
 Both read the same label map, loaded by Organoid Measure (calibration from the TIFF). Recorded, not graded:
-there is no frozen tolerance between these implementations yet (§14.3)."""
+there is no frozen tolerance between these implementations yet."""
 import csv, json, os, sys
 import numpy as np
 import slicer

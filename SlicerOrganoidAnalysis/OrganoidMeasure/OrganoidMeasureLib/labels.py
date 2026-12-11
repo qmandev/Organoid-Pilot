@@ -1,8 +1,8 @@
 """Label maps: decoding to integer IDs without losing any.
 
-§13 found Tapenade casting labels to int16 (40000 became -25536). Here labels
+The tool checks found Tapenade casting labels to int16 (40000 became -25536). Here labels
 are held as uint32 or wider, never narrowed, and an RGB label image is decoded
-only by a named rule (§13.7: Zenodo 7544194's mosaics pack IDs as colours).
+only by a named rule (Zenodo 7544194's mosaics pack IDs as colours).
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from .calibration import Refusal
 
 DECODINGS = {
     "integer": "the stored integer value is the ID; 0 is background",
-    "packed-rgb": "ID = 65536·R + 256·G + B; 0 is background (OrganoidProject.md §13.7)",
+    "packed-rgb": "ID = 65536·R + 256·G + B; 0 is background",
 }
 
 

@@ -1,4 +1,4 @@
-"""The results table and its sidecar (OrganoidProject.md §14.4).
+"""The results table and its sidecar.
 
 Every result records the input files' hashes and the label decoding, the
 calibration source, the representation, the algorithm and pinned versions,
@@ -17,7 +17,7 @@ from pathlib import Path
 from .measures import COLUMNS, DEFINITIONS_VERSION
 from .mesh import MESH_COLUMNS
 
-TOOL = "OrganoidMeasure 0.1.0 (SlicerOrganoidAnalysis, provisional name; OrganoidProject.md §12.4 Phase 1)"
+TOOL = "OrganoidMeasure 0.1.0 (SlicerOrganoidAnalysis, provisional name; Phase 1)"
 
 
 def sha256(path: str | Path) -> str:

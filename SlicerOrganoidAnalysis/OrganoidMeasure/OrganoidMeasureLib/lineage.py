@@ -1,17 +1,17 @@
-"""Lineage from OrganoidTracker's native .aut files (OrganoidProject.md §12.3, §15.12-§15.13: the lineage gate).
+"""Lineage from OrganoidTracker's native .aut files (the lineage gate).
 
 What is read, and what is never taken from the file:
 - **Version:** only "v2" is read. Any other version is refused, as is any content this reader does not model
   (connections, splines/data axes, link sets): refused, never silently dropped.
 - **Space:** positions are pixels (x, y, z). They become micrometres through the caller's Calibration only. The
   file's `image_resolution` is compared with it and a difference is recorded, never used: OrganoidTracker's loader
-  is known to write wrong y and frame-interval values (§15.12).
+  is known to write wrong y and frame-interval values (O4 preparation).
 - **Time:** frame times come from the caller, as a TimeAxis or a list of minutes (irregular timestamps allowed).
   The file's `t_m` is never used: files saved without timings carry a default.
 - **Offsets:** per-frame image offsets are not modelled yet; a file that has any is refused.
 - **Lineage:** consecutive positions in a track are links; `coords_xyz_px_before` links a track's first position
   to its parent(s), so a position with two or more children is a division.
-- **Missed detections** (§15.12; which representation the lab uses is the researcher's decision):
+- **Missed detections** (which representation the lab uses is the researcher's decision):
   - `interpolated` positions are kept, linked, and marked not observed. A measurement must skip them.
   - `gap_partner` names the position across a gap. Both ends must name each other, or the file is refused. The
     pair is reported as a gap link, never as an observed link.
