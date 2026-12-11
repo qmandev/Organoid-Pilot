@@ -5,6 +5,7 @@ set(MODULE_PYTHON_SCRIPTS
   OrganoidMeasureLib/__init__.py
   OrganoidMeasureLib/__main__.py
   OrganoidMeasureLib/calibration.py
+  OrganoidMeasureLib/convert.py
   OrganoidMeasureLib/export.py
   OrganoidMeasureLib/labels.py
   OrganoidMeasureLib/measures.py

@@ -1,0 +1,253 @@
+"""The TIFF to OME-Zarr converter (OrganoidMeasureLib/convert.py), on synthetic inputs (no Slicer).
+
+Inputs are built here from the fixtures, with their truths fixed before conversion: voxel size
+(2.0, 0.5, 0.25) µm (z, y, x), the fixtures' arrays, and label IDs chosen to need uint32. Two optional
+checks run only where their inputs exist: a read by the third-party ngff-zarr package (envs/omezarr), and
+Tile 1 of Zenodo 7544194 against the stores made by protocol organoid-convert/v1. Run:
+
+    envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py
+
+Exit 0 only if every check passes.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+import tifffile
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from OrganoidMeasureLib import Refusal, measure_omezarr, measure_tiffs  # noqa: E402
+from OrganoidMeasureLib.convert import convert, main  # noqa: E402
+from OrganoidMeasureLib.omezarr import open_multiscale  # noqa: E402
+
+ROOT = Path.home() / "organoid-pilot"
+FIX = ROOT / "fixtures"
+SPACING = (2.0, 0.5, 0.25)                         # z, y, x in µm: F8a's truth
+results: list[tuple[str, bool, str]] = []
+
+
+def check(name, ok, detail=""):
+    results.append((name, bool(ok), str(detail)))
+
+
+def imagej(path: Path, data: np.ndarray, axes: str, spacing=SPACING, unit="micron"):
+    tifffile.imwrite(path, data, imagej=True, resolution=(1 / spacing[2], 1 / spacing[1]),
+                     metadata={"axes": axes, "spacing": spacing[0], "unit": unit})
+
+
+def refused(name, fn, out: Path, expect: str):
+    try:
+        fn()
+        check(name, False, "converted; expected a refusal")
+    except Refusal as e:
+        left = [p.name for p in out.parent.iterdir() if p.name.startswith(out.name) or p.name.startswith("." + out.name)]
+        check(name, expect.lower() in str(e).lower() and not left, f"{e}; left behind: {left or 'nothing'}")
+
+
+tmp = Path(tempfile.mkdtemp(prefix="convert-test-"))
+
+# --- Inputs, truths fixed here ----------------------------------------------
+base = np.asarray(tifffile.imread(FIX / "F8a_imagej.tif"))           # (10, 14, 20) uint16
+ch2 = (base.astype(np.uint32) * 3 % 65521).astype(np.uint16)          # a second, different channel
+img = np.stack([base, ch2], axis=1)                                   # ZCYX
+imagej(tmp / "image.tif", img, "ZCYX")
+cuboid = np.load(FIX / "F1_cuboid.npy").astype(np.uint16)             # IDs {0, 1}
+imagej(tmp / "cuboid.tif", cuboid, "ZYX")
+ids = np.zeros(base.shape, np.uint32)                                 # IDs that need uint32
+ids[1:4, 2:6, 3:9], ids[5:9, 8:13, 10:18], ids[2:6, 9:12, 1:4] = 1, 70000, 16777215
+rgb = np.stack([(ids >> 16) & 255, (ids >> 8) & 255, ids & 255], -1).astype(np.uint8)
+tifffile.imwrite(tmp / "packed.tif", rgb, photometric="rgb")         # no calibration: takes the image's grid
+
+# --- C1-C5: a two-channel image with two label maps ---------------------------
+out = tmp / "case.ome.zarr"
+rec = convert(tmp / "image.tif", out, {"cuboid": tmp / "cuboid.tif"}, decoding="integer",
+              channel_names=["DNA", "membrane"])
+for c in range(2):
+    s = open_multiscale(out, channel=c)
+    check(f"C1 channel {c}: values identical, spacing {SPACING} µm, origin 0",
+          np.array_equal(s.array, img[:, c]) and s.calibration.spacing_zyx_um == SPACING
+          and s.calibration.origin_zyx_um == (0.0, 0.0, 0.0), s.calibration.spacing_zyx_um)
+lab = open_multiscale(out / "labels" / "cuboid")
+check("C2 integer labels: identical, uint32, on the image's grid",
+      np.array_equal(lab.array, cuboid) and lab.array.dtype == np.uint32
+      and lab.calibration.spacing_zyx_um == SPACING, lab.array.dtype)
+
+out2 = tmp / "packed.ome.zarr"
+convert(tmp / "image.tif", out2, {"nuclei": tmp / "packed.tif"}, decoding="packed-rgb")
+p = open_multiscale(out2 / "labels" / "nuclei")
+u, n = np.unique(p.array, return_counts=True)
+u0, n0 = np.unique(ids, return_counts=True)
+check("C3 packed-RGB labels: IDs {1, 70000, 16777215} and voxel counts unchanged",
+      np.array_equal(u, u0) and np.array_equal(n, n0), dict(zip(u.tolist(), n.tolist())))
+
+meta = json.loads((out / "zarr.json").read_text())["attributes"]["ome"]
+lmeta = json.loads((out / "labels" / "zarr.json").read_text())["attributes"]["ome"]
+cmeta = json.loads((out / "labels" / "cuboid" / "zarr.json").read_text())["attributes"]["ome"]
+ms = meta["multiscales"][0]
+check("C4 NGFF 0.5 layout: axes c,z,y,x with micrometre units; one level; labels listed; image-label source",
+      meta["version"] == "0.5" and [a["name"] for a in ms["axes"]] == ["c", "z", "y", "x"]
+      and all(a.get("unit") == "micrometer" for a in ms["axes"][1:]) and len(ms["datasets"]) == 1
+      and ms["datasets"][0]["coordinateTransformations"][0]["scale"] == [1.0, *SPACING]
+      and lmeta["labels"] == ["cuboid"] and cmeta["image-label"]["source"]["image"] == "../../"
+      and meta["omero"]["channels"][1]["label"] == "membrane", ms["datasets"][0])
+
+record = json.loads((tmp / "case.ome.zarr.conversion.json").read_text())
+check("C5 conversion record: input hashes, calibration source, every read-back check passed",
+      len(record["inputs"]["image"]["sha256"]) == 64 and "ImageJ" in record["calibration"]["source"]
+      and all(v["pass"] for v in record["checks"].values()) and len(record["checks"]) == 3,
+      list(record["checks"]))
+
+# --- C6: the module measures the store exactly as it measures the TIFFs -------
+imagej(tmp / "ch0.tif", base, "ZYX")
+a = measure_tiffs(tmp / "ch0.tif", tmp / "cuboid.tif", "integer", tmp / "tiff.csv")
+b = measure_omezarr(out, out / "labels" / "cuboid", tmp / "zarr.csv")
+ta, tb = (tmp / "tiff.csv").read_text(), (tmp / "zarr.csv").read_text()
+check("C6 measure_omezarr on the store = measure_tiffs on the TIFFs, every value",
+      a["refusal"] is None and b["refusal"] is None and ta == tb and a["objects"] == 1, f"{a['objects']} object(s)")
+
+# --- C7-C8: single-channel ImageJ and OME-TIFF inputs ------------------------
+convert(FIX / "F8a_imagej.tif", tmp / "f8a.ome.zarr")
+s = open_multiscale(tmp / "f8a.ome.zarr")
+check("C7 F8a (ImageJ, no channel axis): c = 1, values and spacing kept",
+      np.array_equal(s.array, base) and s.calibration.spacing_zyx_um == SPACING, s.calibration.spacing_zyx_um)
+convert(FIX / "F8c_ome.ome.tif", tmp / "f8c.ome.zarr")
+s = open_multiscale(tmp / "f8c.ome.zarr")
+check("C8 F8c (OME-TIFF): spacing from PhysicalSize, values kept",
+      np.allclose(s.calibration.spacing_zyx_um, SPACING, rtol=1e-12, atol=0)
+      and np.array_equal(s.array, np.asarray(tifffile.imread(FIX / "F8c_ome.ome.tif"))), s.calibration.spacing_zyx_um)
+
+# --- C9: one time point, named ----------------------------------------------
+t4 = np.load(FIX / "F4_time_labels.npy")                              # (3, 8, 16, 16)
+imagej(tmp / "time.tif", t4.astype(np.uint16), "TZYX")
+imagej(tmp / "time_labels.tif", t4.astype(np.uint16), "TZYX")
+convert(tmp / "time.tif", tmp / "t2.ome.zarr", {"cells": tmp / "time_labels.tif"}, time_index=2)
+s = open_multiscale(tmp / "t2.ome.zarr" / "labels" / "cells")
+check("C9 --time-index 2: that time point's labels {2, 3}, not t0's {1}",
+      np.array_equal(s.array, t4[2]) and set(np.unique(s.array)) - {0} == {2, 3}, sorted(set(np.unique(s.array))))
+
+# --- R1-R9: refusals, each leaving nothing behind -----------------------------
+refused("R1 F8b (cm, no z spacing) refused", lambda: convert(FIX / "F8b_plain_cm.tif", tmp / "r1.ome.zarr"),
+        tmp / "r1.ome.zarr", "z spacing")
+imagej(tmp / "short.tif", cuboid[:9], "ZYX")
+refused("R2 labels off the image's grid (shape) refused",
+        lambda: convert(tmp / "image.tif", tmp / "r2.ome.zarr", {"x": tmp / "short.tif"}), tmp / "r2.ome.zarr", "shape")
+imagej(tmp / "otherspacing.tif", cuboid, "ZYX", spacing=(1.0, 0.5, 0.25))
+refused("R3 labels with another z spacing refused",
+        lambda: convert(tmp / "image.tif", tmp / "r3.ome.zarr", {"x": tmp / "otherspacing.tif"}), tmp / "r3.ome.zarr",
+        "spacing differs")
+before = sorted(p.name for p in out.rglob("*"))
+try:
+    convert(tmp / "image.tif", out)
+    check("R4 an existing output is never overwritten", False, "converted over it")
+except Refusal as e:
+    check("R4 an existing output is never overwritten", sorted(p.name for p in out.rglob("*")) == before, e)
+refused("R5 several time points without --time-index refused",
+        lambda: convert(tmp / "time.tif", tmp / "r5.ome.zarr"), tmp / "r5.ome.zarr", "time points")
+refused("R6 RGB labels read as integer refused",
+        lambda: convert(tmp / "image.tif", tmp / "r6.ome.zarr", {"x": tmp / "packed.tif"}), tmp / "r6.ome.zarr", "--decoding packed-rgb")
+narrowed = ids.astype(np.int64)
+narrowed[ids == 70000] = 70000 - 65536 * 2                            # what a cast to int16 leaves
+imagej(tmp / "narrowed.tif", narrowed.astype(np.int16), "ZYX")
+refused("R7 labels narrowed to a signed type refused",
+        lambda: convert(tmp / "image.tif", tmp / "r7.ome.zarr", {"x": tmp / "narrowed.tif"}), tmp / "r7.ome.zarr",
+        "negative")
+imagej(tmp / "furlong.tif", base, "ZYX", unit="furlong")
+refused("R8 an unknown unit refused", lambda: convert(tmp / "furlong.tif", tmp / "r8.ome.zarr"), tmp / "r8.ome.zarr",
+        "unknown length unit")
+tifffile.imwrite(tmp / "dpi.tif", base, imagej=True, resolution=(96, 96), metadata={"spacing": 1 / 96, "unit": "inch"})
+refused("R9 a 96 px/inch DPI default refused", lambda: convert(tmp / "dpi.tif", tmp / "r9.ome.zarr"),
+        tmp / "r9.ome.zarr", "DPI")
+
+# --- R10: a read-back failure after writing leaves no store or partial folder --
+import OrganoidMeasureLib.omezarr as _om  # noqa: E402
+
+_real = _om.open_multiscale
+
+
+def _corrupt(*a, **k):                                                # the stored values read back wrong
+    sel = _real(*a, **k)
+    object.__setattr__(sel, "array", sel.array + 1)
+    return sel
+
+
+_om.open_multiscale = _corrupt
+try:
+    refused("R10 a failed read-back check refused after writing, nothing left behind",
+            lambda: convert(tmp / "image.tif", tmp / "r10.ome.zarr", {"cuboid": tmp / "cuboid.tif"}),
+            tmp / "r10.ome.zarr", "read-back check failed")
+finally:
+    _om.open_multiscale = _real
+
+# --- C10: the command line --------------------------------------------------
+rc_ok = main([str(tmp / "image.tif"), str(tmp / "cli.ome.zarr"), "--labels", f"cuboid={tmp / 'cuboid.tif'}"])
+rc_bad = main([str(FIX / "F8b_plain_cm.tif"), str(tmp / "cli2.ome.zarr")])
+check("C10 command line: 0 on success, 2 on a refusal", rc_ok == 0 and rc_bad == 2, (rc_ok, rc_bad))
+
+# --- X1 (optional): the third-party ngff-zarr reader agrees -------------------
+other = ROOT / "envs" / "omezarr" / "bin" / "python"
+if other.exists():
+    probe = ("import sys,json,hashlib,numpy as np,ngff_zarr as nz\n"
+             "out={}\n"
+             "for p in sys.argv[1:]:\n"
+             "    im=nz.from_ngff_zarr(p).images[0]; a=np.ascontiguousarray(np.asarray(im.data))\n"
+             "    out[p]={'dims':list(im.dims),'scale':{k:float(v) for k,v in im.scale.items()},"
+             "'sha':hashlib.sha256(a.tobytes()).hexdigest(),'dtype':str(a.dtype)}\n"
+             "print(json.dumps(out))\n")
+    r = subprocess.run([str(other), "-I", "-c", probe, str(out), str(out2 / "labels" / "nuclei")],
+                       capture_output=True, text=True)
+    if r.returncode == 0:
+        got = json.loads(r.stdout)
+        import hashlib
+        gi, gl = got[str(out)], got[str(out2 / "labels" / "nuclei")]
+        want = {"z": SPACING[0], "y": SPACING[1], "x": SPACING[2]}
+        check("X1 ngff-zarr 0.53.0 reads the image and the labels: dims, scale and every value",
+              gi["dims"] == ["c", "z", "y", "x"] and all(gi["scale"][k] == v for k, v in want.items())
+              and gi["sha"] == hashlib.sha256(np.ascontiguousarray(np.moveaxis(img, 1, 0)).tobytes()).hexdigest()
+              and gl["sha"] == hashlib.sha256(ids.tobytes()).hexdigest() and gl["dtype"] == "uint32",
+              {"image": gi["dims"], "labels dtype": gl["dtype"]})
+    else:
+        check("X1 ngff-zarr 0.53.0 reads the store", False, r.stderr.strip().splitlines()[-1:] or r.returncode)
+
+# --- X2 (optional): Tile 1 against organoid-convert/v1's stores ---------------
+DATA = ROOT / "data" / "zenodo-7544194"
+src = DATA / "extracted" / "unseen-data"
+v1 = DATA / "omezarr"
+if (src / "images" / "Tile_1_t45.tif").exists() and (v1 / "Tile_1_t45_image.ome.zarr").exists():
+    import zarr
+
+    t1 = tmp / "tile1.ome.zarr"
+    convert(src / "images" / "Tile_1_t45.tif", t1,
+            {k: src / "mosaics" / f"Tile_1_t45_{k}-mosaic.tif" for k in ("dna", "membrane")}, decoding="packed-rgb")
+
+    def v1_array(name):
+        g = zarr.open_group(str(v1 / name), mode="r")
+        ds = g.attrs["ome"]["multiscales"][0]["datasets"][0]
+        return np.asarray(zarr.open_array(str(v1 / name / ds["path"]), mode="r")[...]), \
+            ds["coordinateTransformations"][0]["scale"]
+
+    a_img, sc_img = v1_array("Tile_1_t45_image.ome.zarr")
+    new = zarr.open_array(str(t1 / "0"), mode="r")[...]
+    ok = np.array_equal(new, a_img)
+    new_scale = json.loads((t1 / "zarr.json").read_text())["attributes"]["ome"]["multiscales"][0]["datasets"][0][
+        "coordinateTransformations"][0]["scale"]
+    ok = ok and new_scale == sc_img
+    for k in ("dna", "membrane"):
+        a_lab, _ = v1_array(f"Tile_1_t45_{k}_labels.ome.zarr")
+        ok = ok and np.array_equal(zarr.open_array(str(t1 / "labels" / k / "0"), mode="r")[...], a_lab)
+    check("X2 Tile 1: image, both label maps and the scale identical to organoid-convert/v1's stores", ok, new_scale)
+
+fails = [r for r in results if not r[1]]
+for name, ok, detail in results:
+    print(f"{'PASS' if ok else 'FAIL'}  {name}   {detail}")
+print(f"\n{len(results) - len(fails)} of {len(results)} pass")
+import shutil  # noqa: E402
+
+shutil.rmtree(tmp)
+sys.exit(1 if fails else 0)

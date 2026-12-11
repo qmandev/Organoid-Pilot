@@ -18,6 +18,15 @@ licence and maintainer are decided. No data, weights or results belong in it.
 - **Command line (no Slicer):**
   `python -m OrganoidMeasureLib IMAGE.tif LABELS.tif --decoding packed-rgb --out out.csv`
   (run with `OrganoidMeasure/` on `sys.path`).
+- **TIFF to OME-Zarr (`OrganoidMeasureLib/convert.py`):** writes a calibrated 3D TIFF and its label maps as one
+  NGFF 0.5 store: the image at full resolution with its channels, in micrometres, and each label map under
+  `labels/<name>` (uint32 IDs on the image's grid). It uses the module's own calibration and label rules, so it
+  refuses what the module refuses: a missing or unknown voxel size, labels off the image's grid or narrowed,
+  several time points without `--time-index`, and an existing output. Every value and the spacing are read back
+  before the store is kept, and `OUT.conversion.json` records the input hashes, calibration and checks:
+  `python -m OrganoidMeasureLib.convert IMAGE.tif OUT.ome.zarr --labels dna=DNA.tif --decoding packed-rgb`
+  (run with `OrganoidMeasure/` on `sys.path`). Tests: `envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py`.
+  The measuring module then reads the store and `OUT.ome.zarr/labels/<name>` as it reads any OME-Zarr input.
 - **In Slicer:** add `OrganoidMeasure/` to Additional module paths (Application Settings → Modules), restart,
   open Quantification → Organoid Measure. The first Load offers to install the pinned scikit-image 0.26.0
   and tifffile 2026.3.3 into Slicer's Python. The module's self-test (Reload and Test) builds F1's cuboid.
