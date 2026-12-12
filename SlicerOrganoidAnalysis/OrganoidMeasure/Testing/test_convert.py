@@ -83,7 +83,7 @@ out2 = tmp / "packed.ome.zarr"
 convert(tmp / "image.tif", out2, {"nuclei": tmp / "packed.tif"}, decoding="packed-rgb")
 p = open_multiscale(out2 / "labels" / "nuclei")
 u, n = np.unique(p.array, return_counts=True)
-u0, n0 = np.unique(ids, return_counts=True)
+u0, n0 = np.unique(ids, return_counts=True)                           # also F3's truth
 check("C3 packed-RGB labels: IDs {1, 70000, 16777215} and voxel counts unchanged",
       np.array_equal(u, u0) and np.array_equal(n, n0), dict(zip(u.tolist(), n.tolist())))
 
@@ -184,6 +184,73 @@ try:
             tmp / "r10.ome.zarr", "read-back check failed")
 finally:
     _om.open_multiscale = _real
+
+# --- F1-F3, FR1-FR9: a folder of per-slice TIFFs ---------------------------
+def slices(folder: Path, stack: np.ndarray, start=5, spacing=SPACING, with_z=True, calibrated=True, rgb=False):
+    """One file per z plane, numbered from `start` without padding, so alphabetical order is wrong."""
+    folder.mkdir()
+    for k, plane in enumerate(stack):
+        f = folder / f"z_{start + k}.tif"
+        if rgb or not calibrated:
+            tifffile.imwrite(f, plane, photometric="rgb" if rgb else "minisblack")
+        else:
+            md = {"unit": "micron", **({"spacing": spacing[0]} if with_z else {})}
+            tifffile.imwrite(f, plane, imagej=True, resolution=(1 / spacing[2], 1 / spacing[1]), metadata=md)
+
+
+slices(tmp / "sl", base)
+slices(tmp / "sl_lab", cuboid, calibrated=False)
+rec_f = convert(tmp / "sl", tmp / "f1.ome.zarr", {"cuboid": tmp / "sl_lab"})
+s, lb = open_multiscale(tmp / "f1.ome.zarr"), open_multiscale(tmp / "f1.ome.zarr" / "labels" / "cuboid")
+check("F1 folder z_5..z_14 (ImageJ spacing in every slice): numeric order, values, spacing, label folder identical",
+      np.array_equal(s.array, base) and s.calibration.spacing_zyx_um == SPACING and np.array_equal(lb.array, cuboid)
+      and rec_f["inputs"]["image"]["slices"] == 10 and rec_f["inputs"]["image"]["files"][5][0] == "z_10.tif"
+      and "every slice identical" in rec_f["calibration"]["source"]
+      and rec_f["inputs"]["labels"]["cuboid"]["slices"] == 10, rec_f["calibration"]["source"])
+slices(tmp / "sl_noz", base, with_z=False)
+rec_f2 = convert(tmp / "sl_noz", tmp / "f2.ome.zarr", z_spacing_um=2.0)
+s = open_multiscale(tmp / "f2.ome.zarr")
+check("F2 folder without z spacing + z_spacing_um=2.0: spacing used and recorded as given by the user",
+      np.array_equal(s.array, base) and s.calibration.spacing_zyx_um == SPACING
+      and "given by the user" in rec_f2["calibration"]["source"], rec_f2["calibration"]["source"])
+slices(tmp / "sl_rgb", rgb, rgb=True)
+convert(tmp / "sl", tmp / "f3.ome.zarr", {"nuclei": tmp / "sl_rgb"}, decoding="packed-rgb")
+p3 = open_multiscale(tmp / "f3.ome.zarr" / "labels" / "nuclei")
+u3, n3 = np.unique(p3.array, return_counts=True)
+check("F3 packed-RGB label folder: IDs {1, 70000, 16777215} and voxel counts unchanged",
+      np.array_equal(u3, u0) and np.array_equal(n3, n0), dict(zip(u3.tolist(), n3.tolist())))
+
+slices(tmp / "sl_gap", base)
+(tmp / "sl_gap" / "z_9.tif").unlink()
+refused("FR1 a missing slice number refused", lambda: convert(tmp / "sl_gap", tmp / "fr1.ome.zarr"),
+        tmp / "fr1.ome.zarr", "miss [9]")
+refused("FR2 no z spacing in the slices and none given refused",
+        lambda: convert(tmp / "sl_noz", tmp / "fr2.ome.zarr"), tmp / "fr2.ome.zarr", "never defaulted")
+refused("FR3 --z-spacing-um contradicting the slices refused",
+        lambda: convert(tmp / "sl", tmp / "fr3.ome.zarr", z_spacing_um=1.0), tmp / "fr3.ome.zarr", "contradicts")
+slices(tmp / "sl_xy", base)
+imagej(tmp / "sl_xy" / "z_8.tif", base[3], "YX", spacing=(2.0, 0.5, 0.3))
+refused("FR4 one slice with another x size refused", lambda: convert(tmp / "sl_xy", tmp / "fr4.ome.zarr"),
+        tmp / "fr4.ome.zarr", "differs from the first slice")
+slices(tmp / "sl_extra", base)
+(tmp / "sl_extra" / "notes.txt").write_text("x")
+refused("FR5 a folder holding other files refused", lambda: convert(tmp / "sl_extra", tmp / "fr5.ome.zarr"),
+        tmp / "fr5.ome.zarr", "other files")
+slices(tmp / "sl_two", base)
+(tmp / "sl_two" / "z_7.tif").rename(tmp / "sl_two" / "y_7.tif")
+refused("FR6 slice names in two patterns refused", lambda: convert(tmp / "sl_two", tmp / "fr6.ome.zarr"),
+        tmp / "fr6.ome.zarr", "patterns")
+refused("FR7 --z-spacing-um with a single TIFF refused",
+        lambda: convert(tmp / "image.tif", tmp / "fr7.ome.zarr", z_spacing_um=2.0), tmp / "fr7.ome.zarr",
+        "only to a folder")
+refused("FR8 --time-index with a folder refused",
+        lambda: convert(tmp / "sl", tmp / "fr8.ome.zarr", time_index=0), tmp / "fr8.ome.zarr", "does not apply")
+slices(tmp / "sl_lab9", cuboid[:9], calibrated=False)
+refused("FR9 a label folder one slice short refused",
+        lambda: convert(tmp / "sl", tmp / "fr9.ome.zarr", {"x": tmp / "sl_lab9"}), tmp / "fr9.ome.zarr", "shape")
+rc_f = main([str(tmp / "sl_noz"), str(tmp / "cli_f.ome.zarr"), "--z-spacing-um", "2.0"])
+rc_fb = main([str(tmp / "sl_noz"), str(tmp / "cli_fb.ome.zarr")])
+check("F4 command line, folder: 0 with --z-spacing-um, 2 without it", rc_f == 0 and rc_fb == 2, (rc_f, rc_fb))
 
 # --- C10: the command line --------------------------------------------------
 rc_ok = main([str(tmp / "image.tif"), str(tmp / "cli.ome.zarr"), "--labels", f"cuboid={tmp / 'cuboid.tif'}"])

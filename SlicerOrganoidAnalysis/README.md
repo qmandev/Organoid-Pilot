@@ -25,7 +25,12 @@ licence and maintainer are decided. No data, weights or results belong in it.
   several time points without `--time-index`, and an existing output. Every value and the spacing are read back
   before the store is kept, and `OUT.conversion.json` records the input hashes, calibration and checks:
   `python -m OrganoidMeasureLib.convert IMAGE.tif OUT.ome.zarr --labels dna=DNA.tif --decoding packed-rgb`
-  (run with `OrganoidMeasure/` on `sys.path`). Tests: `envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py`.
+  (run with `OrganoidMeasure/` on `sys.path`). The image, or a label map, may also be a **folder of per-slice
+  TIFFs** (one 2D plane per file, one channel, one time point), ordered by the one number in the file names, which
+  must run without gaps or repeats. z spacing comes from the slices' ImageJ `spacing`, or else only from
+  `--z-spacing-um`, recorded as given by the user; it is never defaulted:
+  `python -m OrganoidMeasureLib.convert SLICES/ OUT.ome.zarr --labels cells=LABEL_SLICES/ --z-spacing-um 2.0`.
+  It converts one time point per run and writes no time-series store. Tests: `envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py`.
   The measuring module then reads the store and `OUT.ome.zarr/labels/<name>` as it reads any OME-Zarr input.
 - **In Slicer:** add `OrganoidMeasure/` to Additional module paths (Application Settings → Modules), restart,
   open Quantification → Organoid Measure. The first Load offers to install the pinned scikit-image 0.26.0
