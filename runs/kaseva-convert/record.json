@@ -1,0 +1,323 @@
+{
+ "tool": "harness/convert_kaseva.py",
+ "zip_sha256": "63a844212936dfd3ac470ddbcfc40e00372a25e9be08dc4dacca131a08d0c866",
+ "dry_run": false,
+ "rule": "see module docstring",
+ "spheroids": [
+  {
+   "spheroid": 1,
+   "spacing_xyz_file": [
+    0.352,
+    0.352,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.352 / 4 = 0.0880 (rounds to 0.09; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "a5c7d44f092dc81a6d3e355b4712ebc56f59322f8d3323e9cf4adb14057d62d0",
+   "labels_sha256": "72d80935d71eb1956b58bb8feaf96248f088cbbfaca275396931278e8e2128a0",
+   "converted": true,
+   "nuclei": 76,
+   "shape_czyx": [
+    1,
+    49,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.352,
+    0.352
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 2,
+   "spacing_xyz_file": [
+    0.528,
+    0.528,
+    1.007
+   ],
+   "unit": "unknown (held)",
+   "unit_evidence": "in-plane 0.528 / 4 = 0.1320 (rounds to 0.13; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "cbee271f7694b3a5e75de947855be38bfa8e87f38400283dfb1eb2ebd6375673",
+   "labels_sha256": "996323826282f9d6f1948fb3bd4cfa192f817598561643cf677756bd7e76716a",
+   "converted": false,
+   "held": "spacing does not agree with the paper; unit not given"
+  },
+  {
+   "spheroid": 3,
+   "spacing_xyz_file": [
+    0.344,
+    0.344,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.344 / 4 = 0.0860 (rounds to 0.09; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "b6f50723c8e0ce458f4a3ccc7568b1807d602d2e189cfb12cc990503bf034990",
+   "labels_sha256": "e93be7b60fbb852cfe600e2a5e0638956c6e00835126448070aecea1bd8621e5",
+   "converted": true,
+   "nuclei": 141,
+   "shape_czyx": [
+    1,
+    56,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.344,
+    0.344
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 4,
+   "spacing_xyz_file": [
+    0.34,
+    0.34,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.34 / 4 = 0.0850 (rounds to 0.09; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "3303fb8ea20d0d465325ca36b1f64906ccafb6991e316a8850e0e2c5fa73a9ab",
+   "labels_sha256": "51ef01b6fef733cfda4d7f6bc23fa5cd27f5c2049b394f438d74b67feefd6af6",
+   "converted": true,
+   "nuclei": 137,
+   "shape_czyx": [
+    1,
+    59,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.34,
+    0.34
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 5,
+   "spacing_xyz_file": [
+    0.312,
+    0.312,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.312 / 4 = 0.0780 (rounds to 0.08; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "f80a6bbec04dd6404be1c784adb073c89053e47e7eb9f7343fb40af25e9dd4a4",
+   "labels_sha256": "9db04c29f00a475cc6db38832524d141f1430956d1590429866ec72f881e96a3",
+   "converted": true,
+   "nuclei": 141,
+   "shape_czyx": [
+    1,
+    59,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.312,
+    0.312
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 6,
+   "spacing_xyz_file": [
+    0.404,
+    0.404,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.404 / 4 = 0.1010 (rounds to 0.10; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "fc2072b5794d059c056b9cee8adc355f5f85e2a8308a7edffe6528d836072891",
+   "labels_sha256": "1553446a2a47e88cb719a3651f9af76560f136a11baffd46b02dd713761e265a",
+   "converted": true,
+   "nuclei": 225,
+   "shape_czyx": [
+    1,
+    63,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.404,
+    0.404
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 7,
+   "spacing_xyz_file": [
+    0.372,
+    0.372,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.372 / 4 = 0.0930 (rounds to 0.09; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "cdba871b896c4e4cdcc35f1ca2e969b9e50888efa4e1db70badb2d29770f70a3",
+   "labels_sha256": "1230fe69e6e1b5c239581a3a741585e38980aa7abcda76e804ef3e7dda0745bc",
+   "converted": true,
+   "nuclei": 104,
+   "shape_czyx": [
+    1,
+    59,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.372,
+    0.372
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 8,
+   "spacing_xyz_file": [
+    0.292,
+    0.292,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.292 / 4 = 0.0730 (rounds to 0.07; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "02f146186ecc4428739ed370bc7fe7a067cf2d1723e2d86aaefd679268b6071e",
+   "labels_sha256": "3e99758b75b5b569d2ddbaf744a7b8520aadd1d63b40503bf24858c2acdd534f",
+   "converted": true,
+   "nuclei": 124,
+   "shape_czyx": [
+    1,
+    54,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.292,
+    0.292
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 9,
+   "spacing_xyz_file": [
+    0.276,
+    0.276,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.276 / 4 = 0.0690 (rounds to 0.07; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "fe826e551a655d65e790e432459d4de14e001e4e9b4ca6f783a40fca316ddc53",
+   "labels_sha256": "6c1166915c6eb177fa9147c2e0c4471f4d52ba4868054d61ec6503649bb6c855",
+   "converted": true,
+   "nuclei": 107,
+   "shape_czyx": [
+    1,
+    54,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.276,
+    0.276
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 10,
+   "spacing_xyz_file": [
+    0.312,
+    0.312,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.312 / 4 = 0.0780 (rounds to 0.08; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "f56ae21f1017a9f67c1632118f8f2a3617948422a64126bc4bbb01d6d69b48e2",
+   "labels_sha256": "203e202ab96da007e6b4966f8cc500482ae83ce4f5f1f98c6fe25e426331fc2f",
+   "converted": true,
+   "nuclei": 83,
+   "shape_czyx": [
+    1,
+    60,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.312,
+    0.312
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 11,
+   "spacing_xyz_file": [
+    0.276,
+    0.276,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.276 / 4 = 0.0690 (rounds to 0.07; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "952b0d627cba6037c847dad0024bfd3f569cc5bdec230c909e75ce299fa90246",
+   "labels_sha256": "0c89f0fec0ecf7dbae3aa1f12cbb32489ece96012407ae22df68461c547444ae",
+   "converted": true,
+   "nuclei": 139,
+   "shape_czyx": [
+    1,
+    62,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.276,
+    0.276
+   ],
+   "checks_passed": true
+  },
+  {
+   "spheroid": 12,
+   "spacing_xyz_file": [
+    0.4,
+    0.4,
+    1.007
+   ],
+   "unit": "micrometre",
+   "unit_evidence": "in-plane 0.4 / 4 = 0.1000 (rounds to 0.10; paper 0.07-0.1 um), z 1.007 (rounds to 1.01; paper 1.01 um)",
+   "image_sha256": "ec2b7538ecbe8846a2d401e66e928b861f2f5541cc45698ee1bd92ae90cc35e8",
+   "labels_sha256": "39acd06e978de3755615d30caa9332e5469fb9a2bb6484a3f2173d1da4966c87",
+   "converted": true,
+   "nuclei": 111,
+   "shape_czyx": [
+    1,
+    44,
+    256,
+    256
+   ],
+   "image_dtype": "float64",
+   "spacing_zyx_um": [
+    1.007,
+    0.4,
+    0.4
+   ],
+   "checks_passed": true
+  }
+ ],
+ "versions": {
+  "python": "3.11.15"
+ },
+ "elapsed_s": 2.8
+}

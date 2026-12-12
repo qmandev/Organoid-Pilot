@@ -30,7 +30,11 @@ licence and maintainer are decided. No data, weights or results belong in it.
   must run without gaps or repeats. z spacing comes from the slices' ImageJ `spacing`, or else only from
   `--z-spacing-um`, recorded as given by the user; it is never defaulted:
   `python -m OrganoidMeasureLib.convert SLICES/ OUT.ome.zarr --labels cells=LABEL_SLICES/ --z-spacing-um 2.0`.
-  It converts one time point per run and writes no time-series store. Tests: `envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py`.
+  It converts one time point per run and writes no time-series store. A **3D NRRD** (`.nrrd`, attached header,
+  raw or gzip, axis-aligned grid) is read by `OrganoidMeasureLib/nrrd.py`: the unit comes from its `space units`,
+  or else only from `--nrrd-unit`, recorded as given by the user; oblique or flipped axes, detached data and 4D files
+  are refused:
+  `python -m OrganoidMeasureLib.convert IMAGE.nrrd OUT.ome.zarr --labels nuclei=LABELS.nrrd --nrrd-unit micrometre`. Tests: `envs/measure/bin/python -I SlicerOrganoidAnalysis/OrganoidMeasure/Testing/test_convert.py`.
   The measuring module then reads the store and `OUT.ome.zarr/labels/<name>` as it reads any OME-Zarr input.
 - **In Slicer:** add `OrganoidMeasure/` to Additional module paths (Application Settings → Modules), restart,
   open Quantification → Organoid Measure. The first Load offers to install the pinned scikit-image 0.26.0

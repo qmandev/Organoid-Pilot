@@ -10,6 +10,7 @@ set(MODULE_PYTHON_SCRIPTS
   OrganoidMeasureLib/labels.py
   OrganoidMeasureLib/measures.py
   OrganoidMeasureLib/mesh.py
+  OrganoidMeasureLib/nrrd.py
   OrganoidMeasureLib/omezarr.py
   OrganoidMeasureLib/timeseries.py
   )

@@ -14,6 +14,12 @@ own calibration, identical in every slice. z comes from the slices' ImageJ `spac
 same value, otherwise only from `--z-spacing-um`, which is recorded as given by the user; a z spacing that is in
 neither is refused, and one that contradicts the slices is refused. A label map may be a folder in the same way.
 
+IMAGE, and any label map, may also be a 3D NRRD (`.nrrd`, attached header, raw or gzip; see `nrrd.py`). Voxel size
+comes from its axis-aligned `space directions` or `spacings`; the unit from its `space units`, or else only from
+`--nrrd-unit`, recorded as given by the user. Labels must be integer IDs on the image's grid.
+
+    python -m OrganoidMeasureLib.convert IMAGE.nrrd OUT.ome.zarr --labels nuclei=LABELS.nrrd --nrrd-unit micrometre
+
 What it writes:
 - the image at full resolution, one level, axes (c, z, y, x) or (z, y, x), in micrometres, origin 0;
 - each label map under `labels/<name>` as an NGFF image-label (uint32 IDs, one level, the image's grid),
@@ -278,7 +284,8 @@ def _write_array(group, data: np.ndarray, dims: list[str]):
 
 def convert(image: str | Path, out: str | Path, labels: dict[str, str | Path] | None = None,
             decoding: str = "integer", time_index: int | None = None,
-            channel_names: list[str] | None = None, z_spacing_um: float | None = None) -> dict:
+            channel_names: list[str] | None = None, z_spacing_um: float | None = None,
+            nrrd_unit: str | None = None) -> dict:
     """Convert; return the conversion record (also written as OUT.conversion.json). Raises Refusal."""
     import zarr
 
@@ -296,7 +303,17 @@ def convert(image: str | Path, out: str | Path, labels: dict[str, str | Path] | 
     if decoding not in DECODINGS:
         raise Refusal(f"unknown label decoding {decoding!r}; known: {sorted(DECODINGS)}")
 
-    if image.is_dir():
+    is_nrrd = image.suffix.lower() == ".nrrd"
+    if nrrd_unit is not None and not is_nrrd:
+        raise Refusal("--nrrd-unit applies only to an NRRD image; a TIFF's own calibration is used")
+    if is_nrrd:
+        from .nrrd import read_nrrd
+
+        if time_index is not None or z_spacing_um is not None:
+            raise Refusal("--time-index and --z-spacing-um do not apply to a 3D NRRD")
+        arr, cal, _ = read_nrrd(image, nrrd_unit)
+        img, axes, image_files = arr[np.newaxis], "NRRD (x, y, z)", None
+    elif image.is_dir():
         if time_index is not None:
             raise Refusal(f"--time-index does not apply to a folder of slices ({image.name}/)")
         cal = folder_calibration(image, z_spacing_um)
@@ -315,6 +332,20 @@ def convert(image: str | Path, out: str | Path, labels: dict[str, str | Path] | 
     zyx = img.shape[1:]
     lab_arrays: dict[str, np.ndarray] = {}
     for name, path in labels.items():
+        if path.suffix.lower() == ".nrrd":
+            from .nrrd import read_nrrd
+
+            if decoding != "integer":
+                raise Refusal(f"{path.name}: NRRD labels are read as integer IDs only")
+            raw_lab, lab_cal, _ = read_nrrd(path, nrrd_unit if is_nrrd else None)
+            lab = decode(raw_lab, "integer")
+            if lab_cal.origin_zyx_um != cal.origin_zyx_um:
+                raise Refusal(f"{path.name}: origin {lab_cal.origin_zyx_um} differs from the image's")
+            check_same_grid(cal, lab_cal, zyx, lab.shape)
+            if lab.dtype != np.uint32:
+                raise Refusal(f"labels {name!r} need IDs above uint32; not supported")
+            lab_arrays[name] = lab
+            continue
         lab = _read_labels(path, decoding, time_index)
         if path.is_dir():
             lab_cal = _label_folder_calibration(path, cal)
@@ -422,13 +453,15 @@ def main(argv=None) -> int:
     import argparse
 
     p = argparse.ArgumentParser(description="A calibrated 3D TIFF and its label maps to one OME-Zarr store (NGFF 0.5).")
-    p.add_argument("image", help="calibrated 3D TIFF (ImageJ or OME), or a folder of numbered per-slice TIFFs")
+    p.add_argument("image", help="calibrated 3D TIFF (ImageJ or OME), a folder of numbered per-slice TIFFs, or a 3D NRRD")
     p.add_argument("out", help="output store, e.g. Tile_1.ome.zarr; must not exist")
     p.add_argument("--labels", action="append", default=[], metavar="NAME=PATH",
                    help="a label TIFF on the image's grid, written to labels/NAME; repeatable")
     p.add_argument("--decoding", choices=sorted(DECODINGS), default="integer", help="how label values become IDs")
     p.add_argument("--time-index", type=int, default=None, help="the time point to convert, if the files have several")
     p.add_argument("--channel-names", default=None, help="comma-separated, one per image channel")
+    p.add_argument("--nrrd-unit", default=None,
+                   help="an NRRD image only: its length unit when the file records none (recorded as given)")
     p.add_argument("--z-spacing-um", type=float, default=None,
                    help="a folder of slices only: z spacing in µm when the slices do not record it (recorded as given)")
     a = p.parse_args(argv)
@@ -442,7 +475,7 @@ def main(argv=None) -> int:
         labels[name] = path
     names = a.channel_names.split(",") if a.channel_names else None
     try:
-        rec = convert(a.image, a.out, labels, a.decoding, a.time_index, names, a.z_spacing_um)
+        rec = convert(a.image, a.out, labels, a.decoding, a.time_index, names, a.z_spacing_um, a.nrrd_unit)
     except Refusal as e:
         print(json.dumps({"refused": str(e)}))
         return 2

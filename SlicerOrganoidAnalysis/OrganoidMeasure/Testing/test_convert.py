@@ -252,6 +252,97 @@ rc_f = main([str(tmp / "sl_noz"), str(tmp / "cli_f.ome.zarr"), "--z-spacing-um",
 rc_fb = main([str(tmp / "sl_noz"), str(tmp / "cli_fb.ome.zarr")])
 check("F4 command line, folder: 0 with --z-spacing-um, 2 without it", rc_f == 0 and rc_fb == 2, (rc_f, rc_fb))
 
+# --- N1-N5, NR1-NR11: 3D NRRD input --------------------------------------------
+import gzip as _gzip  # noqa: E402
+
+
+def nrrd(path: Path, a: np.ndarray, spacing=SPACING, units='"microns" "microns" "microns"', enc="gzip",
+         endian="little", directions=None, origin="(0,0,0)", extra="", dims=3, ntype=None):
+    """A minimal NRRD writer: a is (z, y, x); spacing is (z, y, x)."""
+    types = {"uint16": "ushort", "int16": "short", "float64": "double", "uint8": "uchar", "uint32": "uint"}
+    sz, sy, sx = spacing
+    d = directions or f"({sx},0,0) (0,{sy},0) (0,0,{sz})"
+    head = ["NRRD0004", f"type: {ntype or types[str(a.dtype)]}", f"dimension: {dims}",
+            "space: left-posterior-superior", "sizes: " + " ".join(str(v) for v in a.shape[::-1]),
+            f"space directions: {d}", "kinds: domain domain domain", f"endian: {endian}", f"encoding: {enc}",
+            f"space origin: {origin}"] + ([f"space units: {units}"] if units else []) + ([extra] if extra else [])
+    b = a.astype(a.dtype.newbyteorder("<" if endian == "little" else ">")).tobytes()
+    path.write_bytes(("\n".join(head) + "\n\n").encode() + (_gzip.compress(b) if enc == "gzip" else b))
+
+
+nrrd(tmp / "img.nrrd", base)
+nrrd(tmp / "lab.nrrd", cuboid.astype(np.int16))
+rec_n = convert(tmp / "img.nrrd", tmp / "n1.ome.zarr", {"cuboid": tmp / "lab.nrrd"})
+s, lb = open_multiscale(tmp / "n1.ome.zarr"), open_multiscale(tmp / "n1.ome.zarr" / "labels" / "cuboid")
+check("N1 gzip NRRD with space units: values, spacing, labels identical; unit from the file",
+      np.array_equal(s.array, base) and s.calibration.spacing_zyx_um == SPACING and np.array_equal(lb.array, cuboid)
+      and lb.array.dtype == np.uint32 and "from the file" in rec_n["calibration"]["source"], rec_n["calibration"]["source"])
+nrrd(tmp / "img_nou.nrrd", base, units=None)
+nrrd(tmp / "lab_nou.nrrd", cuboid.astype(np.int16), units=None)
+rec_n2 = convert(tmp / "img_nou.nrrd", tmp / "n2.ome.zarr", {"cuboid": tmp / "lab_nou.nrrd"}, nrrd_unit="micrometre")
+s = open_multiscale(tmp / "n2.ome.zarr")
+check("N2 NRRD without a unit + nrrd_unit=micrometre: spacing used, recorded as given by the user",
+      s.calibration.spacing_zyx_um == SPACING and "given by the user" in rec_n2["calibration"]["source"],
+      rec_n2["calibration"]["source"])
+flt = base.astype(np.float64) / 7.0
+nrrd(tmp / "img_raw_be.nrrd", flt, enc="raw", endian="big")
+convert(tmp / "img_raw_be.nrrd", tmp / "n3.ome.zarr")
+s = open_multiscale(tmp / "n3.ome.zarr")
+check("N3 raw big-endian double NRRD: float64 values identical", np.array_equal(s.array, flt)
+      and s.array.dtype == np.float64, s.array.dtype)
+head = ("NRRD0004\ntype: ushort\ndimension: 3\nsizes: " + " ".join(str(v) for v in base.shape[::-1])
+        + f"\nspacings: {SPACING[2]} {SPACING[1]} {SPACING[0]}\nunits: \"um\" \"um\" \"um\"\nendian: little\nencoding: raw\n\n")
+(tmp / "img_spacings.nrrd").write_bytes(head.encode() + base.astype("<u2").tobytes())
+convert(tmp / "img_spacings.nrrd", tmp / "n4.ome.zarr")
+s = open_multiscale(tmp / "n4.ome.zarr")
+check("N4 NRRD with `spacings` and `units` (no space): spacing kept", s.calibration.spacing_zyx_um == SPACING,
+      s.calibration.spacing_zyx_um)
+a_n = measure_tiffs(tmp / "ch0.tif", tmp / "cuboid.tif", "integer", tmp / "tiff_n.csv")
+b_n = measure_omezarr(tmp / "n1.ome.zarr", tmp / "n1.ome.zarr" / "labels" / "cuboid", tmp / "zarr_n.csv")
+check("N5 measure_omezarr on the NRRD-converted store = measure_tiffs on the TIFFs, every value",
+      b_n["refusal"] is None and (tmp / "tiff_n.csv").read_text() == (tmp / "zarr_n.csv").read_text(), b_n["objects"])
+
+refused("NR1 NRRD without a unit, none given, refused", lambda: convert(tmp / "img_nou.nrrd", tmp / "nr1.ome.zarr"),
+        tmp / "nr1.ome.zarr", "never assumed")
+nrrd(tmp / "img_mm.nrrd", base, units='"mm" "mm" "mm"')
+refused("NR2 file unit mm contradicting nrrd_unit=micrometre refused",
+        lambda: convert(tmp / "img_mm.nrrd", tmp / "nr2.ome.zarr", nrrd_unit="micrometre"), tmp / "nr2.ome.zarr",
+        "contradicts")
+nrrd(tmp / "img_obl.nrrd", base, directions="(0.25,0.01,0) (0,0.5,0) (0,0,2.0)")
+refused("NR3 oblique space directions refused", lambda: convert(tmp / "img_obl.nrrd", tmp / "nr3.ome.zarr"),
+        tmp / "nr3.ome.zarr", "oblique")
+nrrd(tmp / "img_flip.nrrd", base, directions="(-0.25,0,0) (0,0.5,0) (0,0,2.0)")
+refused("NR4 a flipped axis refused", lambda: convert(tmp / "img_flip.nrrd", tmp / "nr4.ome.zarr"),
+        tmp / "nr4.ome.zarr", "flipped")
+nrrd(tmp / "img_4d.nrrd", base, dims=4)
+refused("NR5 a 4D NRRD refused", lambda: convert(tmp / "img_4d.nrrd", tmp / "nr5.ome.zarr"), tmp / "nr5.ome.zarr",
+        "dimension")
+nrrd(tmp / "img_det.nrrd", base, extra="data file: img.raw")
+refused("NR6 detached data refused", lambda: convert(tmp / "img_det.nrrd", tmp / "nr6.ome.zarr"),
+        tmp / "nr6.ome.zarr", "detached")
+neg = cuboid.astype(np.int16).copy(); neg[0, 0, 0] = -5
+nrrd(tmp / "lab_neg.nrrd", neg)
+refused("NR7 NRRD labels with a negative ID refused",
+        lambda: convert(tmp / "img.nrrd", tmp / "nr7.ome.zarr", {"x": tmp / "lab_neg.nrrd"}), tmp / "nr7.ome.zarr",
+        "negative")
+nrrd(tmp / "lab_sp.nrrd", cuboid.astype(np.int16), spacing=(1.0, 0.5, 0.25))
+refused("NR8 NRRD labels on another z spacing refused",
+        lambda: convert(tmp / "img.nrrd", tmp / "nr8.ome.zarr", {"x": tmp / "lab_sp.nrrd"}), tmp / "nr8.ome.zarr",
+        "spacing differs")
+refused("NR9 nrrd_unit with a TIFF image refused",
+        lambda: convert(tmp / "image.tif", tmp / "nr9.ome.zarr", nrrd_unit="micrometre"), tmp / "nr9.ome.zarr",
+        "only to an NRRD")
+nrrd(tmp / "img_org.nrrd", base, origin="(1.5,0,0)")
+refused("NR10 a non-zero origin refused", lambda: convert(tmp / "img_org.nrrd", tmp / "nr10.ome.zarr"),
+        tmp / "nr10.ome.zarr", "non-zero origin")
+trunc = (tmp / "img_raw_be.nrrd").read_bytes()[:-8]
+(tmp / "img_trunc.nrrd").write_bytes(trunc)
+refused("NR11 truncated NRRD data refused", lambda: convert(tmp / "img_trunc.nrrd", tmp / "nr11.ome.zarr"),
+        tmp / "nr11.ome.zarr", "data bytes")
+rc_nb = main([str(tmp / "img_nou.nrrd"), str(tmp / "cli_n.ome.zarr")])
+rc_ng = main([str(tmp / "img_nou.nrrd"), str(tmp / "cli_n2.ome.zarr"), "--nrrd-unit", "micrometre"])
+check("N6 command line, NRRD: 2 without --nrrd-unit, 0 with it", rc_nb == 2 and rc_ng == 0, (rc_nb, rc_ng))
+
 # --- C10: the command line --------------------------------------------------
 rc_ok = main([str(tmp / "image.tif"), str(tmp / "cli.ome.zarr"), "--labels", f"cuboid={tmp / 'cuboid.tif'}"])
 rc_bad = main([str(FIX / "F8b_plain_cm.tif"), str(tmp / "cli2.ome.zarr")])
@@ -309,6 +400,28 @@ if (src / "images" / "Tile_1_t45.tif").exists() and (v1 / "Tile_1_t45_image.ome.
         a_lab, _ = v1_array(f"Tile_1_t45_{k}_labels.ome.zarr")
         ok = ok and np.array_equal(zarr.open_array(str(t1 / "labels" / k / "0"), mode="r")[...], a_lab)
     check("X2 Tile 1: image, both label maps and the scale identical to organoid-convert/v1's stores", ok, new_scale)
+
+# --- X3 (optional): Kaseva et al. 2022 spheroid 7, the NRRD path on real data ------
+kz = ROOT / "data" / "kaseva-12-spheroids" / "12spheroids.zip"
+if kz.exists():
+    import zipfile  # noqa: E402
+
+    from OrganoidMeasureLib.nrrd import read_nrrd  # noqa: E402
+
+    kd = tmp / "kaseva"; kd.mkdir()
+    with zipfile.ZipFile(kz) as zf:
+        for member in ("spheroids/7_smoothed_spheroid.nrrd", "GT/7_GT.nrrd"):
+            (kd / Path(member).name).write_bytes(zf.read(member))
+    direct, _, _ = read_nrrd(kd / "7_GT.nrrd", "micrometre")
+    rec_k = convert(kd / "7_smoothed_spheroid.nrrd", tmp / "k7.ome.zarr", {"nuclei": kd / "7_GT.nrrd"},
+                    nrrd_unit="micrometre")
+    lk = open_multiscale(tmp / "k7.ome.zarr" / "labels" / "nuclei")
+    mk = measure_omezarr(tmp / "k7.ome.zarr", tmp / "k7.ome.zarr" / "labels" / "nuclei", tmp / "k7.csv")
+    check("X3 Kaseva spheroid 7 NRRD: labels identical to the file (104 IDs), spacing (1.007, 0.372, 0.372) um, "
+          "the module measures every nucleus",
+          np.array_equal(lk.array, direct.astype(np.uint32)) and len(np.unique(lk.array)) - 1 == 104
+          and np.allclose(lk.calibration.spacing_zyx_um, (1.007, 0.372, 0.372), rtol=1e-12, atol=0)
+          and mk["refusal"] is None and mk["objects"] == 104, (lk.calibration.spacing_zyx_um, mk["objects"]))
 
 fails = [r for r in results if not r[1]]
 for name, ok, detail in results:
